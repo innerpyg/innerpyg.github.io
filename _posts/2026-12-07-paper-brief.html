@@ -1,0 +1,132 @@
+---
+title: Weekly Paper Brief
+author: "Written by Claude"
+date: "2026-12-07"
+layout: post
+categories: Research
+tags: [Papers, Weekly]
+series: paper
+---
+
+<style>
+.paper-brief {--bg:#faf9f6;--fg:#1a1a1a;--muted:#6b6b6b;--line:#e3e0d8;--accent:#1f6f54;--card:#ffffff;
+      --a:#1f6f54;--b:#8a6d1f;--c:#6d4fa3;--m:#2c6e9e;--sans:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--serif:Georgia,"Noto Serif KR",serif}
+
+@media (prefers-color-scheme:dark){.paper-brief{--bg:#161614;--fg:#eceae4;--muted:#9a9890;--line:#33322d;--accent:#5fb893;--card:#1f1f1c;--a:#5fb893;--b:#d4b356;--c:#a98fd6;--m:#6aa9d8}
+.paper-brief {margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);line-height:1.65}
+.paper-brief .wrap {max-width:760px;margin:0 auto;padding:2rem 16px 4rem}
+.paper-brief .kicker {font-family:var(--sans);font-size:.8rem;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}
+.paper-brief h1 {font-size:1.7rem;line-height:1.3;margin:.3rem 0 .2rem}
+.paper-brief .meta {font-family:var(--sans);color:var(--muted);font-size:.85rem;margin-bottom:1.6rem}
+.paper-brief h2 {font-family:var(--sans);font-size:1.05rem;margin:2.2rem 0 .8rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.paper-brief .flow {font-size:1.02rem}
+.paper-brief .paper {background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:.9rem 0}
+.paper-brief .ptitle {font-family:var(--sans);font-weight:700;line-height:1.45}
+.paper-brief .ptitle a {color:var(--fg);text-decoration:none;border-bottom:1px dotted var(--muted)}
+.paper-brief .pvenue {font-family:var(--sans);font-size:.78rem;color:var(--muted);margin:.15rem 0 .6rem}
+.paper-brief .tag {display:inline-block;font-family:var(--sans);font-size:.68rem;padding:.1rem .45rem;border-radius:99px;color:#fff;margin-right:.3rem;vertical-align:1px}
+.paper-brief .tag.A {background:var(--a)}
+.paper-brief .tag.B {background:var(--b)}
+.paper-brief .tag.C {background:var(--c)}
+.paper-brief .tag.M {background:var(--m)}
+.paper-brief .paper ol {margin:.2rem 0 .6rem 1.2rem;padding:0;font-size:.95rem}
+.paper-brief .paper ol li {margin:.25rem 0}
+.paper-brief .rel {font-family:var(--sans);font-size:.88rem;background:color-mix(in srgb,var(--accent) 9%,transparent);border-left:3px solid var(--accent);padding:.5rem .7rem;border-radius:0 6px 6px 0}
+.paper-brief .one {margin:.55rem 0;font-size:.95rem}
+.paper-brief .one .pvenue {display:inline;margin-left:.4rem}
+.paper-brief .lev {color:var(--muted);font-family:var(--sans);font-size:.85rem;margin:.15rem 0 0 1.1rem}
+.paper-brief .foot {margin-top:3rem;font-family:var(--sans);font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.8rem}
+</style>
+
+<div class="paper-brief">
+<div class="wrap">
+<div class="kicker">Weekly Paper Brief</div>
+<h1>단백체 바이오마커, 유전 효과를 걷어내야 산다</h1>
+<div class="meta">2026.12.07 (월) · 수집 창 2026-11-30 ~ 2026-12-07 · 후보 50편 (원천 709편)</div>
+
+<h2>이번 주 흐름</h2><p class="flow">이번 주 가장 큰 신호는 유전학과 단백체의 관계가 뒤집히는 장면이다. Nature Genetics의 UK Biobank 연구는 pQTL을 발견 도구가 아니라 제거해야 할 잡음으로 다루면서, 유전 효과를 보정한 혈장 단백질이 질병 예측에 더 강력하다는 것을 보였다. 두 번째 흐름은 GWAS 생태계의 자기 점검이다. MAF·indel 필터가 fine-mapping 위양성을 체계적으로 만든다는 All of Us 분석, 평균 효과만 보는 GWAS를 분포 전체로 확장한 quantile GWAS, 그리고 AlphaGenome 2가 사전 등록된 기준에서는 신경퇴행 위험 변이를 거의 구분하지 못했다는 보고가 한 주에 겹쳤다. 세 번째는 WGS가 임상 세포유전학과 어레이를 대체하는 속도다. AML에서 WGS와 proximity mapping을 표준 세포유전학과 맞비교한 연구와 255명 전장유전체 아틀라스가 동시에 나왔고, 49만 명 UKB WGS를 vcf.gz 대비 25배 작게 담는 GRG 포맷은 그 다음 단계의 인프라를 예고한다. 마지막으로 AI 에이전트는 '파이프라인 실행'을 넘어 '방법 개발'과 'C++ 코드 최적화'로 들어왔다. TusoAI가 10달러로 기존 최고 방법을 능가하는 알고리즘을 만들고, LLM 에이전트가 DIAMOND·minimap2의 런타임을 줄여 upstream에 병합시킨 것은 생물정보 인력의 역할이 어디로 이동하는지를 보여준다.</p>
+
+
+<h2>📌 필독 3편</h2>
+
+<div class="paper">
+  <div><span class="tag A">업무</span><span class="tag B">트렌드</span></div>
+  <div class="ptitle"><a href="https://pubmed.ncbi.nlm.nih.gov/43139905/">Removing genetic effects on plasma proteins enhances their utility as predictive disease biomarkers.</a></div>
+  <div class="pvenue">Nat Genet</div>
+  <ol><li>혈장 단백질 수치에서 유전적으로 결정되는 부분을 통계적으로 제거하면, 그 단백질이 질병 발생을 예측하는 바이오마커로서 더 강한 연관을 보인다는 것을 입증했다.</li><li>UK Biobank 39,871명에서 유전율이 높은 단백질 94개를 유전적으로 보정하고 37개 신규 발생 질병과의 연관을 비교했는데, 유의한 단백질-질병 쌍 1,312개 중 88%에서 보정 후 연관이 강해졌고 이는 필요 표본 크기를 중앙값 30% 줄이는 효과에 해당했으며, 보정 단백질로 만든 다중 단백질 점수는 10개 질병에서 예측력이 개선됐다.</li><li>대부분의 혈장 단백질은 질병의 원인이 아니라 결과 또는 동반 지표라는 점을 역으로 보여주며, pQTL을 발견 도구로만 쓰던 proteogenomics의 관점을 바이오마커 개발 쪽으로 뒤집는 결과다.</li></ol>
+  <div class="rel">🔗 SomaScan 분석에 바로 적용 가능한 아이디어다. 배경을 한 호흡 풀면: 단백질 수치는 유전(pQTL)과 환경·질병 상태의 합인데, 질병 예측에 쓰려는 단백질이 질병의 원인이 아니라면 pQTL 성분은 예측과 무관한 분산만 더하는 셈이다. 독자가 이미 하는 imputation과 GWAS로 각 단백질의 유전 예측값을 만들고, 그 잔차를 phenotype 연관에 쓰는 것이 핵심 절차이므로 유전체 파이프라인과 단백체 파이프라인을 잇는 가장 직접적인 활용 사례다.</div>
+</div>
+
+<div class="paper">
+  <div><span class="tag A">업무</span></div>
+  <div class="ptitle"><a href="https://doi.org/10.64898/2026.05.13.26352926">Resolving inflammatory bowel disease risk variants to genes and cell types</a></div>
+  <div class="pvenue">medrxiv (genetic and genomic medicine)</div>
+  <ol><li>염증성 장질환(IBD)의 다인종 GWAS 메타 분석으로 619개 독립 연관 신호(373개 신규)를 찾고, 그중 346개 신호에서 714개 후보 effector 유전자(422개 신규)를 우선순위화했다.</li><li>IBD 환자 125,992명과 120만 명 이상의 대조군을 분석했고, fine-mapping으로 81개 고신뢰 credible set을 얻은 뒤 bulk·단일세포 eQTL과 pQTL 자원을 colocalisation과 Mendelian randomisation으로 통합하고 엑솜 서열의 코딩 변이 증거까지 결합했다.</li><li>신호의 34%가 크론병과 궤양성 대장염 중 한쪽에 특이적이었고, 궤양성 대장염은 장 상피·분비 세포 주석에, 크론병은 CRP와 glycoprotein acetylation 같은 순환 염증 지표와의 유전 상관에 더 치우쳐 있어 두 질환의 세포 맥락이 다르다는 점을 유전학으로 보였다.</li></ol>
+  <div class="rel">🔗 독자가 수행하는 GWAS 이후 fine-mapping, colocalisation, MR로 이어지는 해석 흐름의 현재 표준을 한 편에 담은 템플릿이다. 특히 pQTL 자원을 colocalisation에 넣어 혈장 단백질 수준에서 effector 유전자를 뒷받침하는 방식은 단백체 데이터와 GWAS를 결합하려는 독자에게 직접 참고가 된다.</div>
+</div>
+
+<div class="paper">
+  <div><span class="tag A">업무</span><span class="tag M">도구</span></div>
+  <div class="ptitle"><a href="https://doi.org/10.64898/2026.11.09.26367644">Excluded causal variants produce false discoveries in genetic fine-mapping</a></div>
+  <div class="pvenue">medrxiv (genetic and genomic medicine)</div>
+  <ol><li>GWAS와 QTL 워크플로우에서 관행적으로 수행하는 MAF 1% 미만 변이 제외와 indel 제외가 fine-mapping에서 체계적인 위양성을 만든다는 것을 실데이터로 보였다.</li><li>All of Us의 499개 locus에서 필터 적용 전후 fine-mapping을 비교했는데, MAF 1% 필터에서는 PIP 0.90 이상으로 호출된 변이의 20%가 비필터 분석에서 지지되지 않았고 SNP-only 필터에서는 32%였으며, 위양성은 보정된 PIP 기대치의 2.5배와 6.4배로 나타났고 UK Biobank에서도 비슷한 오류가 재현됐다.</li><li>원인 변이가 빠지면 fine-mapping이 그 신호를 LD로 연결된 대리 변이에 잘못 귀속시키는데(ABO의 O 대립유전자 frameshift 사례), 저자는 누락 변이를 LD만으로 모델링하는 SuSiE-OUT을 개발해 MAF 1% 필터 하에서 위양성을 절반으로 줄였다.</li></ol>
+  <div class="rel">🔗 imputation 후 MAF와 INFO 기준으로 변이를 거르고 indel을 빼는 작업을 직접 담당하는 독자에게 가장 뼈아픈 논문이다. 지금까지 수행한 fine-mapping 결과 중 proxy에 잘못 귀속된 것이 있는지 점검하고, 필터 기준 재검토나 SuSiE-OUT 적용을 고려할 만하다.</div>
+</div>
+
+
+
+
+<h2>👀 주목</h2>
+
+<div class="one"><span class="tag A">업무</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43139813/" style="color:inherit">Genomics of acute myeloid leukemia at diagnosis and remission.</a><span class="pvenue">Nat Commun</span><br>미국 18개 센터 255명 성인 AML의 진단·관해 시점 WGS 아틀라스로, 표준 임상 검사가 놓친 CNA·KMT2A 부분 중복·조절 요소 변이를 다수 찾았고 약 10%에서 유전성 골수 악성종양 소인 증거를 확인했다.</div>
+
+<div class="one"><span class="tag A">업무</span><a href="https://doi.org/10.64898/2026.05.08.26352648" style="color:inherit">Exome sequencing directly implicates 82 genes in inflammatory bowel disease</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>IBD 환자 86,213명과 대조군 478,363명의 엑솜·전장유전체 저빈도 코딩 변이 분석으로 82개 유전자를 직접 지목하고 NOD2·TYK2에서 allelic series와 비가산 효과를 확인해, 비코딩 GWAS만으로는 애매했던 유전자를 서열분석이 해결함을 보였다.</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag M">도구</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43139040/" style="color:inherit">Integrating perturbational screens, eQTLs, and GWAS data identifies mediating genes for complex traits.</a><span class="pvenue">Cell Genom</span><br>Mr. PEG는 perturbation 스크린의 trans 효과를 eQTL·GWAS와 통합해 40개 복합 형질에서 546개 매개 유전자를 찾았고, cis-eQTL 접근이 놓치는 유전자를 잡아 통풍에서 PTGS2를 약물 재창출 후보로 제시했다.</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.12.03.26369567" style="color:inherit">Dissecting complex distributional genetic effects with the Genomic Method of Quantiles</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>G-MoQ는 평균 효과만 보는 GWAS를 분위수 전체로 확장해 단조 변환에 불변인 주성분을 추출하며, UK Biobank 21개 형질 중 15개가 두 차원 이상이었고 성별·약물·간질환 상호작용과 UGT1A1 열성 효과를 modifier 정보 없이 분리했다.</div>
+
+<div class="one"><span class="tag A">업무</span><a href="https://doi.org/10.64898/2026.12.03.771044" style="color:inherit">AlphaGenome 2 predicts the direction, but rarely the presence, of allelic regulatory effects at neurodegenerative risk loci: a pre-specified evaluation</a><span class="pvenue">biorxiv (genomics)</span><br>사전 등록된 기준으로 AlphaGenome 2를 신경퇴행 위험 locus에서 평가한 결과 credible set 변이가 무작위 대조 변이보다 더 파괴적이라 예측되지 않았고, 강한 예측의 방향은 76% 맞았지만 locus 내 변이 순위 매기기에는 거의 쓸 수 없었다.</div>
+
+<div class="one"><span class="tag A">업무</span><a href="https://doi.org/10.64898/2026.12.01.26369450" style="color:inherit">Leveraging Pleiotropy to Improve Polygenic Risk Prediction of Dyslipidemia in African Ancestry Populations</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>아프리카계 3개 코호트의 네 가지 지질 GWAS를 PRSmix+로 통합한 다중 지질 PRS가 UK Biobank 아프리카계 6,750명에서 이상지질혈증 분산 7.6%를 설명해 최고 단일 형질 PRS의 6.1%보다 24.6% 상대 개선을 보였다.</div>
+
+<div class="one"><span class="tag M">도구</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43139034/" style="color:inherit">Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres.</a><span class="pvenue">Cell</span><br>3세대 가계의 완전 위상 분리 T2T 이배체 조립과 장리드 후성유전체를 결합해 centromere의 위치는 안정적이지만 리프로그래밍·분화에 따라 메틸화와 CENP-A 점유가 크게 재편됨을 보였다.</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.11.30.770350" style="color:inherit">CARVE: State-Aware Single-Cell eQTL Mapping Guides Cell-Type Resolution in the Human Prefrontal Cortex</a><span class="pvenue">biorxiv (genomics)</span><br>CARVE는 Poisson 혼합효과 모델로 단일세포 해상도에서 직접 eQTL을 매핑해 인간 전전두엽 21개 세포 유형에서 pseudobulk보다 27.3% 많은 eGene을 찾고, 알츠하이머·조현병·양극성장애 GWAS에서 14개 추가 locus를 연결했다.</div>
+
+
+
+
+<h2>🔧 분석 도구·방법론</h2>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.04.10.717786" style="color:inherit">General, orders-of-magnitude faster whole-genome analysis with genotype representation graphs</a><span class="pvenue">biorxiv (genetics)</span><br>GRG v2와 grapp은 UK Biobank 49만 명 WGS(7억 변이)를 vcf.gz 대비 25배, PGEN 대비 8배 작게 저장하고, 그래프 위에서 GWAS·PCA·필터링을 직접 수행해 PCA를 기존 대비 51~492배 빠르게 돌린다.
+<div class="lev">⚙️ biobank 규모 WGS나 imputed 데이터의 PCA·GRM·GWAS 단계에서 PGEN 대신 GRG를 입력으로 쓰면 저장 공간과 메모리를 크게 줄일 수 있고, numpy·scipy 선형 연산자 인터페이스 덕분에 LD 행렬이나 GRM을 직접 만들지 않고도 PRS·heritability 계산 같은 커스텀 방법을 짧은 Python으로 구현할 수 있다.</div></div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.11.30.26368892" style="color:inherit">Comparative performance of whole genome sequencing and genomic proximity mapping for clinical analysis of acute myeloid leukemia genomes</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>AML 48례에서 WGS와 genomic proximity mapping(GPM)을 표준 세포유전학과 비교한 벤치마크로, ELN·WHO 가이드라인 SV 바이오마커에서는 두 방법이 100% 일치했고 세포유전학 소견 재현은 GPM 41건이 WGS 37건보다 약간 많았다.
+<div class="lev">⚙️ 비교 기준에 어레이 기반 염색체 검사(CGAT)가 포함되므로 독자의 CNV 분석이 임상 세포유전학·WGS와 어떻게 맞물리는지 확인하는 참고점이 되며, WGS에서 쓴 CNA 필터(길이 0.5 Mbp 이상, 리드 깊이 20% 변화)와 cnLOH 기준(10 Mbp 이상, 염색체 말단까지 연장)은 어레이 CNV 콜을 WGS로 검증할 때 시작 기준으로 가져갈 수 있다.</div></div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.12.01.770700" style="color:inherit">Comprehensive assessment of haplotype phasing with long-read sequencing in the era of complete reference genomes</a><span class="pvenue">biorxiv (bioinformatics)</span><br>GIAB 샘플로 장리드 phasing 도구 5종을 플랫폼·참조유전체·깊이별로 벤치마크한 결과 T2T-CHM13이 어려운 영역의 haplotagging recall을 11.9~14.7% 높였고, Margin이 switch error가 가장 낮았으나 LongPhase가 정확도·연속성·계산 효율의 균형에서 최선이었다.
+<div class="lev">⚙️ imputation 참조 패널을 자체 구축하거나 phased haplotype을 검증할 때 phasing 도구 선택 근거가 되며, 어려운 영역의 switch error가 쉬운 영역보다 16배 이상 높고 리드의 62~77%만 haplotag된다는 점은 phased 데이터를 downstream에 쓸 때 영역별 품질을 따로 봐야 함을 시사한다.</div></div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.12.02.26369488" style="color:inherit">proGWAS: a new tool from the Global Parkinson's Genetics Program (GP2) to conduct large-scale multi-phenotype genetic association analyses</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>proGWAS는 GP2의 Nextflow 파이프라인으로 단면 GWAS와 종단 GWAS(LMM-GALLOP, Cox 비례위험)를 한 워크플로우에서 수행하고 METAL 메타분석과 FUMA 주석까지 연결하며, 파킨슨병 11,881명 13개 코호트에서 중증도·진행 관련 변이를 보고했다.
+<div class="lev">⚙️ 여러 phenotype에 대해 코호트별 GWAS와 메타분석을 반복하는 작업을 재현 가능한 Nextflow로 표준화하는 템플릿이 되며, 특히 시간에 따른 임상 척도 변화를 종단 GWAS로 다루는 설계는 추적 코호트의 phenotype 정의에 참고할 수 있다.</div></div>
+
+
+
+
+<h2>🛰 기회 레이더</h2>
+
+<div class="one"><span class="tag C">기회</span><a href="https://doi.org/10.64898/2026.12.01.770660" style="color:inherit">Towards automated development of computational biology methods</a><span class="pvenue">biorxiv (bioinformatics)</span><br>TusoAI는 코드와 보조 데이터 공간을 함께 탐색하는 에이전트로 계산생물학 방법을 자동 개발해, 단일세포·공간 유전체 9개 과제에서 약 10달러 비용으로 기존 최고 방법 대비 4.3~40.6% 성능 향상과 4.9~59.8배 효율 개선을 달성하고 peptide-MHC 예측 AUROC를 0.744에서 0.928로 끌어올렸다.
+<div class="lev">💡 '방법 개발' 자체가 자동화 대상이 되면서 생물정보 인력의 가치는 알고리즘 구현에서 문제 정의, 벤치마크 설계, 결과 검증과 데이터 해석으로 이동한다.</div></div>
+
+<div class="one"><span class="tag C">기회</span><a href="https://doi.org/10.64898/2026.12.02.770816" style="color:inherit">Accelerating Metagenomics-Based Pathogen Surveillance with Agentic Algorithm Optimization</a><span class="pvenue">biorxiv (bioinformatics)</span><br>LLM 에이전트가 DIAMOND·Flye·minimap2의 C/C++ 코드를 최적화해 DIAMOND 런타임을 출력 동일 조건에서 평균 60.2% 줄이고 minimap2에 적응형 anchor pruning을 발견해 9.6~15.6% 단축했으며, 모든 변경이 upstream 저장소에 병합됐다.
+<div class="lev">💡 저수준 시스템 최적화라는 희소 전문성이 에이전트로 대체되기 시작했고, 기존 도구 유지보수자는 에이전트가 제안한 변경을 검증·병합하는 역할로 무게가 옮겨간다.</div></div>
+
+<div class="one"><span class="tag C">기회</span><a href="https://doi.org/10.64898/2026.11.27.769702" style="color:inherit">General-purpose LLMs outperform single-cell language models at cell type annotation when expected types are known</a><span class="pvenue">biorxiv (bioinformatics)</span><br>범용 LLM, 단일세포 특화 언어모델, 마커·참조 기반 기준선을 Cell Ontology로 채점한 벤치마크에서 기대 세포 유형 목록이 주어지면 범용 LLM이 가장 정확했지만, 목록이 없으면 그 우위가 줄어 어느 모델도 기준선을 일관되게 넘지 못했다.
+<div class="lev">💡 도메인 특화 foundation model보다 범용 LLM에 도메인 지식을 잘 주는 쪽이 이긴다는 결과로, 분야 지식을 구조화해 모델에 제공하는 큐레이션 능력이 차별화 요소가 된다.</div></div>
+
+
+
+<div class="foot">bioRxiv · medRxiv · PubMed 최근 7일 — 키워드 3트랙 자동 수집 후 Claude 선별 · PaperBrief</div>
+</div>
+</div>
