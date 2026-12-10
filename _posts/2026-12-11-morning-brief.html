@@ -1,0 +1,276 @@
+---
+title: Morning Market Brief
+author: "Written by Claude"
+date: "2026-12-11"
+output:
+  html_document:
+    toc: yes
+    toc_depth: 2
+    keep_md: yes
+  pdf_document:
+    toc: yes
+    toc_depth: '2'
+layout: post
+categories: Quant_Research
+tags: [Market, Daily]
+series: stock
+---
+
+<style>
+.morning-brief {
+    --bg: #fffdf9;
+    --fg: #1a1a1a;
+    --muted: #6b6055;
+    --border: #e8e0d4;
+    --card: #fff9f0;
+    --accent: #c4482c;
+    --up: #1a7f5a;
+    --down: #c4482c;
+    --serif: 'Noto Serif KR', 'Source Serif Pro', Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Pretendard', sans-serif;
+    --mono: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .morning-brief {
+      --bg: #12110f;
+      --fg: #ede8df;
+      --muted: #a99f92;
+      --border: #2a2722;
+      --card: #1a1815;
+      --accent: #ff7a5c;
+      --up: #4ade80;
+      --down: #ff7a5c;
+    }
+.morning-brief .mb-report { background: var(--bg); color: var(--fg); font-family: var(--serif); max-width: 860px; margin-inline: auto; padding: 2.5rem 1.5rem 2rem; line-height: 1.7; font-feature-settings: "tnum"; }
+.morning-brief .mb-report header { border-bottom: 2px solid var(--fg); padding-bottom: 1.5rem; margin-bottom: 2.5rem; }
+.morning-brief .mb-report .kicker { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.morning-brief .mb-report h1 { font-family: var(--serif); font-size: 2.4rem; line-height: 1.15; margin: 0.75rem 0 0.5rem; font-weight: 700; letter-spacing: -0.01em; }
+.morning-brief .mb-report .dek { font-family: var(--sans); color: var(--muted); font-size: 1.05rem; line-height: 1.5; }
+.morning-brief .mb-report .meta { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-top: 1rem; }
+.morning-brief .mb-report h2 { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); font-weight: 700; border-top: 1px solid var(--border); padding-top: 1.5rem; margin: 2.5rem 0 1rem; }
+.morning-brief .mb-report p.lede { font-size: 1.1rem; line-height: 1.7; }
+.morning-brief .mb-report p.lede::first-letter { font-size: 3.2rem; float: left; font-weight: 700; line-height: 0.9; margin: 0.15rem 0.6rem 0 0; color: var(--accent); font-family: var(--serif); }
+.morning-brief .mb-report .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.morning-brief .mb-report .stat { padding: 1rem 1.25rem; border-right: 1px solid var(--border); font-family: var(--sans); }
+.morning-brief .mb-report .stat:last-child { border-right: none; }
+.morning-brief .mb-report .stat .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+.morning-brief .mb-report .stat .val { font-family: var(--mono); font-size: 1.4rem; font-weight: 600; margin-top: 0.25rem; letter-spacing: -0.01em; }
+.morning-brief .mb-report .stat .chg { font-family: var(--mono); font-size: 0.8rem; margin-top: 0.1rem; }
+.morning-brief .mb-report .up { color: var(--up); }
+.morning-brief .mb-report .down { color: var(--down); }
+.morning-brief .mb-report ol.analysis { padding-left: 1.25rem; font-family: var(--sans); font-size: 0.975rem; line-height: 1.65; }
+.morning-brief .mb-report ol.analysis li { margin-bottom: 0.75rem; padding-left: 0.5rem; }
+.morning-brief .mb-report ol.analysis li::marker { color: var(--accent); font-weight: 700; }
+.morning-brief .mb-report table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.925rem; margin-top: 0.5rem; }
+.morning-brief .mb-report th, .morning-brief .mb-report td { padding: 0.7rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+.morning-brief .mb-report th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+.morning-brief .mb-report td.num { font-family: var(--mono); text-align: right; }
+.morning-brief .mb-report blockquote.takeaway { border-left: 3px solid var(--accent); padding: 0.25rem 0 0.25rem 1.25rem; margin: 1rem 0; font-family: var(--sans); font-style: italic; font-size: 1.02rem; line-height: 1.6; }
+.morning-brief .mb-report footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-family: var(--sans); font-size: 0.75rem; }
+.morning-brief .mb-report .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.morning-brief .mb-report .lesson-card { background: var(--card, #f5f2ec); border-left: 3px solid var(--accent); padding: 1.1rem 1.25rem; border-radius: 0 4px 4px 0; margin: 0.75rem 0 1rem; font-family: var(--sans); }
+.morning-brief .mb-report .lesson-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--fg); }
+.morning-brief .mb-report .lesson-body { font-size: 0.95rem; line-height: 1.7; color: var(--fg); white-space: pre-line; }
+.morning-brief .mb-report details.glossary { margin-top: 2.5rem; font-family: var(--sans); border: 1px solid var(--border); border-radius: 4px; padding: 0.5rem 1rem; }
+.morning-brief .mb-report details.glossary summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 0.3rem 0; }
+.morning-brief .mb-report details.glossary[open] summary { margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+.morning-brief .mb-report details.glossary dl { margin: 0; padding: 0; font-size: 0.85rem; line-height: 1.6; }
+.morning-brief .mb-report details.glossary dt { font-weight: 700; margin-top: 0.5rem; color: var(--fg); }
+.morning-brief .mb-report details.glossary dd { margin: 0.15rem 0 0 0; color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .mb-report { padding: 1.5rem 1rem 1.5rem; }
+.morning-brief .mb-report h1 { font-size: 1.75rem; }
+.morning-brief .mb-report .dek { font-size: 0.95rem; }
+.morning-brief .mb-report p.lede { font-size: 1rem; }
+.morning-brief .mb-report p.lede::first-letter { font-size: 2.6rem; margin: 0.1rem 0.4rem 0 0; }
+.morning-brief .mb-report .stat { padding: 0.75rem 1rem; }
+.morning-brief .mb-report .stat .val { font-size: 1.2rem; }
+.morning-brief .mb-report table { font-size: 0.82rem; }
+.morning-brief .mb-report th, .morning-brief .mb-report td { padding: 0.55rem 0.5rem; }
+.morning-brief .mb-report blockquote.takeaway { font-size: 0.95rem; padding-left: 1rem; }
+</style>
+
+<div class="morning-brief">
+<article class="mb-report">
+
+<header>
+  <div class="kicker">Morning Market Brief</div>
+  <h1>뉴욕 3% 급락·VIX 26 — 코스피 5,351 반등 시험대</h1>
+<div class="dek">연준 추가 인상 전망과 AI 자금조달 불안(Nscale 데이터센터 공사 중단)이 겹쳐 다우가 1,586p(−3.13%) 빠지며 11월 5일 이후 최악의 날을 보냈고 VIX는 26.23으로 뛰었다. 코스피는 반도체 반등에 5,351.09(+1.71%)로 올랐지만 오늘 미국 급락·원/달러 1,329.81원·코스피200 정기변경을 한꺼번에 받는다.</div>  <div class="meta">2026.12.11 (금) · 07:14 KST · yfinance + Naver Finance</div>
+</header>
+
+<p class="lede">목요일(10일) 뉴욕은 S&P 500 7,046.57(−2.91%)·나스닥 23,334.34(−3.03%)·다우 49,148.59(−3.13%, −1,586.58p)로 세 지수가 모두 3% 안팎 밀렸고 VIX는 20.73→26.23(+26.53%)으로 하루 만에 25선을 넘었다. 전날 '선반영'으로 버텼던 연준 인상이 11월 CPI 3.7%와 함께 '추가 인상 현실'로 다시 읽혔고, 영국 네오클라우드 Nscale이 웨스트버지니아 약 450억달러 데이터센터 공사를 자금 문제로 멈추자 엔비디아가 125.57달러(−5.46%)로 2026년 저점에 다가서며 AI 투자 사슬 전체가 흔들렸다. 금 3,705.00달러(−2.55%)까지 같이 팔리고 원/달러는 1,329.81원(+0.95%)으로 급등한 반면, 코스피는 미 반도체 강세를 따라 5,351.09(+1.71%)로 반등했고 삼성전자 186,900원(+2.47%)·SK하이닉스 1,268,000원(+3.17%)이 지수를 끌었다 — 오늘은 그 반등분을 지키는 날이다.</p>
+
+<h2>💼 내 계좌 오늘</h2>
+<div class="stats">
+  <div class="stat"><div class="lbl">KR 모의계좌</div><div class="val">₩49,855,550</div><div class="chg">4종 보유</div></div>
+  <div class="stat"><div class="lbl">US 모의계좌</div><div class="val">$99,028.21</div><div class="chg">2종 보유</div></div>
+</div>
+<div class="table-wrap" style="margin-top: 1rem;">
+<table>
+  <thead><tr><th>시장</th><th>매매</th><th>종목</th><th>근거</th></tr></thead>
+  <tbody>
+    <tr><td>US</td><td class="down">SELL</td><td>코노코필립스</td><td>트레일링선 136.21 이탈, 50주 전량 청산</td></tr>
+  </tbody>
+</table>
+</div>
+<ol class="analysis" style="margin-top: 1rem;">
+<li>US는 12-11 am 세션에서 코노코필립스 50주를 135.44달러에 전량 매도했다 — 최고종가 140.68달러(12-02) 기준 트레일링선 136.21달러(3.0×ATR 1.06%)를 종가가 0.57% 하회, 추세붕괴 체제라 손절 유예 없이 집행(평단 139.53 대비 −2.93%). 직전 세션 ATR 근사치 기준선 135.02달러로는 미발동이었음을 로그에 기록. 회수 6,772달러는 재투자 동결. 총자산 99,028.21달러(전날 99,253.67달러), 보유 2종·노출 17.79%(한도 25%). 체제는 '추세붕괴'에 VIX 26.03(≥25) 고변동 조건까지 중복 — S&P 20일 변동성 27.3%(10년 백분위 92.2), SPY 5/20/60일선 721.07/728.06/752.94 역배열 확대(5−20일 차 −4.86→−6.99달러). 금요일 풀 세션이지만 신규 매수 금지·재투자 동결. 경고: 비자 429.37달러(23주, 평단 −0.03%)는 12-10 −2.19%로 수익이 소진됐고 5일선 아래, 트레일링선 425.74달러까지 1.01%(4.35달러)만 남아 오늘 밤 종가에서 청산 가능성 높음 — 2종 모두 청산 시 노출 7.8%. 메타 645.05달러(12주, 평단 +1.19%)는 QQQ 대비 +2.04%p 아웃퍼폼으로 언더퍼폼 카운트 리셋, 트레일링선 612.07달러까지 5.4% 여유로 홀드. 투자금 대비 금융(비자) 56.0%는 보유 2종에서 오는 수치적 집중으로 유지.</li><li>KR은 12-10 pm 리스크 전용 세션 매매 0건, 보유 4종 손절·트레일링·재앙하한·무효화 전부 미발동. 총자산 49,855,550원(전날 49,818,550원), 노출 20.39%(한도 40%, 고변동조정). 평가: 셀트리온 220,500원(16주, 평단 +0.86%)·레인보우로보틱스 550,000원(3주, 평단 0.00% — 12-10 +4.73%로 매수 후 처음 평단 회복)·로보티즈 282,000원(10주, −2.35%)·한화에어로스페이스 722,000원(3주, −4.62%, 보유 후 최고종가 725,000원 갱신으로 12-04 이후 하락 추세 멈춤). 오늘(금) 풀 세션 점검 축: (a) 로봇 섹터 투자금 대비 44.0%(50% 미만)·분기 −3.8%로 유지하되 2주 수익 주도 서열 5위라 증량 보류, (b) 재앙하한(한화에어로 666,160·로보티즈 254,144·레인보우 484,000·셀트리온 192,390원)까지 여유 8.1~13.1%p로 12-04형 −4.63% 급락 1일로 발동될 종목은 없음, (c) 로봇 2종은 ATR이 5.93·6.33%로 커서 3.0×ATR 손절보다 재앙하한 −12%가 선행, (d) 매수 통로는 로봇·바이오만 분기 −5% 위이나 두 섹터 모두 증량 조건 미충족 — 반도체·2차전지·소재·금융은 필터 차단. 미국 −3% 급락·원/달러 +0.95%가 오늘 코스피에 미치는 충격을 보유 4종 상대성과로 확인.</li></ol>
+
+<h2>🔄 어제와 달라진 점</h2>
+<ol class="analysis">
+<li>VIX가 '20선 접근 안정화'에서 '25 위 고변동'으로 하루 만에 뒤집혔다 — 20.73(−5.04%)→26.23(+26.53%). 미국은 보합(S&P 500 +0.01%·나스닥 +0.16%·다우 −0.01%)에서 급락(−2.91%·−3.03%·−3.13%)으로, 다우 −1,586.58p는 11월 5일 이후 최대 낙폭. 주도권도 역전 — 엔비디아 +2.28%→−5.46%, 테슬라 −4.30%→−0.33%. trade-forge US 체제는 추세붕괴에 VIX≥25 조건이 추가로 겹쳤다.</li><li>금이 '재상승'에서 '급락'으로 — 3,859.70달러(+1.65%)→3,705.00달러(−2.55%, −96.80달러). 전날은 '긴축 끝' 해석으로 올랐지만 이날은 달러 반등·매파 2027 전망에 주식과 함께 팔렸다. 10년물은 4.937%→4.929%로 거의 제자리여서 주식 급락에도 채권 피난이 없었고, 10년−13주 스프레드는 0.694→0.689%p로 6일 연속 소폭 축소.</li><li>원/달러가 하루 1% 가까이 뛰었다 — 1,317.34원(+0.43%)→1,329.81원(+12.55원, +0.95%). 달러 인덱스 수개월 고점 복귀와 위험회피가 겹친 결과로, 외국인 수급에는 역풍이다. WTI는 82.32→81.45달러(−0.68%)로 5일째 81~82달러대.</li><li>한국은 '반락'에서 '반등'으로, 매수 주체가 돌아왔다 — 코스피 −1.27%→+1.71%(5,260.88→5,351.09), 코스닥 −0.67%→+1.26%. 삼성전자 −2.46%→+2.47%, SK하이닉스 −3.23%→+3.17%로 반도체가 하락 주도에서 상승 주도로 바뀌었고, 외국인 순매도는 닷새째지만 약 9,200억원→약 4,568억원으로 절반, 전날 팔았던 기관(−3,722억원)이 +2,079억원 매수로, 기타법인은 약 9,439억원(SK하이닉스 자사주) 매수로 돌아섰다.</li></ol>
+
+<h2>🇺🇸 US Market Recap</h2>
+<div class="stats">
+  <div class="stat">
+    <div class="lbl">S&P 500</div>
+    <div class="val">7,046.57</div>
+    <div class="chg down">
+-2.91%
+    </div>
+  </div>
+  <div class="stat">
+    <div class="lbl">NASDAQ</div>
+    <div class="val">23,334.34</div>
+    <div class="chg down">
+-3.03%
+    </div>
+  </div>
+  <div class="stat">
+    <div class="lbl">DOW</div>
+    <div class="val">49,148.59</div>
+    <div class="chg down">
+-3.13%
+    </div>
+  </div>
+  <div class="stat">
+    <div class="lbl">VIX</div>
+    <div class="val">26.23</div>
+    <div class="chg up">
++26.53%
+    </div>
+  </div>
+</div>
+
+<h2>Key Drivers</h2>
+<ol class="analysis">
+<li>**다우 −1,586.58p(−3.13%) 49,148.59, 11월 5일 이후 최대 낙폭.** S&P 500 −211.50p(−2.91%) 7,046.57, 나스닥 −729.04p(−3.03%) 23,334.34로 세 지수가 3% 안팎 동반 급락했고 야후파이낸스는 '시총 1.5조달러 증발'로 전했다. CNBC '다우 1,500p 급락, 엔비디아 2026년 저점 근접', 로이터 'AI 공포가 기술주를 흔들고 추가 인상이 보이자 월가 3% 급락', 블룸버그 '연준 베팅·AI 불안에 주가 하락'. VIX는 20.73→26.23(+5.50, +26.53%)으로 전날 '20선 접근'을 하루 만에 뒤집고 25선 위로 올라섰다.</li><li>**11월 CPI는 '겉으로 양호, 속은 고착'.** 전월 대비 −0.1%(휘발유 −8.6%가 거의 전부), 전년 대비 3.7%(10월 4.1%)로 예상 부합, 근원 CPI는 전월 +0.2%(예상 0.3%)·전년 2.9%(CNBC·벤징가·24/7월스트리트). 그러나 에너지는 전년 대비 +13.9%이고 시장은 '연준 인상을 정당화한 숫자'로 읽었다 — 야후 '부드러운 물가 보고서도 인플레 우려를 거의 줄이지 못했다'. 금리 선물은 2027년 추가 인상을 그대로 반영했고, 전날 보합으로 넘겼던 인상이 CPI를 거치며 '현실'로 재평가된 것이 급락의 절반이다. 워시 의장은 '인플레 상황이 악화되고 있다고 보지 않는다'고 했다.</li><li>**AI 자금 사슬에 금이 갔다 — Nscale 데이터센터 중단, 엔비디아 125.57달러(−5.46%).** 영국 네오클라우드(GPU 임대업체) Nscale이 웨스트버지니아 약 450억달러 규모 데이터센터에 대해 '프로젝트 파이낸싱 해결'을 이유로 공사 중단(managed ramp-down)을 발표하자 선물이 급락 전환했다(야후파이낸스·유라시아비즈니스뉴스). 엔비디아는 시가 130.77·고가 132.89·저가 125.08달러, 거래량 2억6,304만 주로 하루 −7.25달러, 한 달 약 −26%(CNN 인용)이며 2026년 저점에 다가섰다. 지연됐던 10-Q를 제출했다는 보도(야후)로 장 초반 올랐다가 Nscale 소식에 반전했고, 황 CEO는 같은 날 하원 청문회에 출석했다. 전날 마이크론 +10%대로 끌어올린 반도체 주도권이 하루 만에 뒤집혔다.</li><li>**테슬라 347.87달러(−0.33%), 급락장에서 상대 강세.** 시가 349.30·고가 362.45·저가 345.75달러, 거래량 3,196만 주로 장중 +3.8%까지 올랐다가 전부 반납하고 소폭 하락 마감 — 합병 무산 뒤 5세션 연속 하락이지만 낙폭은 −4.30%→−0.33%로 크게 줄었다. TipRanks는 'Barron's가 300달러까지 하락 가능성을 짚었지만 배터리 저장(ESS) 사업이 반전 요인이 될 수 있다'고 전했고, IBD 'SpaceX 합병 없이는 막대한 미래 현금소진 압박'은 여전히 부담 재료다.</li><li>**안전자산도 피난처가 아니었다 — 금 −2.55%, 달러 강세·원/달러 1,329.81원(+0.95%).** 금 선물은 3,705.00달러(−96.80달러)로 전날 재상승을 전부 반납하며 급락했고(CNBC '연준 전망에 2주 만의 최대 낙폭', 키트코 '연준 고금리 시사에 금 하락'), 달러가 수개월 고점 부근으로 되오르며 원/달러는 +12.55원 급등했다. 10년물 4.929%(−0.008%p)·30년물 5.303%·5년물 4.775%·13주물 4.240%는 거의 제자리 — 주식이 3% 빠졌는데 국채로 돈이 피난하지 않았다는 뜻으로, '금리가 안 내려주는 급락'이다. WTI 81.45달러(−0.68%).</li><li>**코스피 5,351.09(+1.71%) — 장 초반 5,400 돌파 뒤 상승폭 절반 반납, 외국인 닷새째 매도.** 코스피 +90.21p, 코스닥 733.78(+9.15p, +1.26%). 외국인은 약 4,568억원(매체별 3,314~4,592억원) 순매도로 5거래일 연속 팔았지만 규모는 전날(약 9,200억원)의 절반이고, 기타법인 약 9,439억원(SK하이닉스 자사주 매입 반영 분석)·기관 약 2,079억원 순매수, 개인 약 6,914억원 순매도(폴리뉴스·시사저널e·서울경제·리드경제). 삼성전자 186,900원(+4,500원, +2.47%)·SK하이닉스 1,268,000원(+39,000원, +3.17%)이 미 반도체 강세와 브로드컴 실적을 따라 올랐고, 선물옵션 동시만기는 외국인 코스피200 선물 약 1,160억원 순매도 속에 소화됐다. 오늘은 코스피200·코스닥150 정기변경 리밸런싱일이다.</li></ol>
+
+<h2>🌍 Global Macro</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Indicator</th><th class="num">Value</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>10Y Treasury</td><td class="num">4.929%</td><td>−0.008%p</td></tr>
+    <tr><td>5Y Treasury</td><td class="num">4.775%</td><td>−0.003%p</td></tr>
+    <tr><td>30Y Treasury</td><td class="num">5.303%</td><td>−0.009%p</td></tr>
+    <tr><td>13W Treasury</td><td class="num">4.240%</td><td>−0.003%p</td></tr>
+    <tr><td>USD/KRW</td><td class="num">1,329.81</td><td>+0.95%</td></tr>
+    <tr><td>WTI Oil</td><td class="num">$81.45</td><td>−0.68%</td></tr>
+    <tr><td>Gold</td><td class="num">$3,705.00</td><td>−2.55%</td></tr>
+  </tbody>
+</table>
+</div>
+<ol class="analysis" style="margin-top: 1rem;">
+<li>**'아는 악재'가 하루 만에 '현실'로 바뀐 이유 — CPI와 AI가 겹쳤다.** 수요일 인상은 선반영돼 보합으로 넘겼지만, 목요일 11월 CPI 3.7%(근원 2.9%)가 '인상이 맞았다'는 쪽으로 읽히고 Nscale 공사 중단이 '높은 금리가 AI 투자 자금을 조이고 있다'는 구체적 증거로 등장하면서 두 재료가 하나의 이야기로 묶였다. 네오클라우드는 빌린 돈으로 데이터센터를 짓고 GPU를 사기 때문에 금리 상승에 가장 먼저 노출되는 고리다. 금리 선물은 2027년 추가 인상을 유지(벤징가), 일부는 1월 추가 인상 가능성까지 거론했다.</li><li>**국채 금리는 안 내렸다 — 10년물 4.929%(−0.008%p), 스프레드 0.689%p.** 30년물 5.303%(−0.009%p)·5년물 4.775%(−0.003%p)·13주물 4.240%(−0.003%p)로 전 구간 거의 제자리, 10년−13주 스프레드 0.694→0.689%p로 6일 연속 소폭 축소. 주식 −3% 날에 채권으로 돈이 피난하지 않은 것은 인플레 고착 우려가 채권 매수를 막았다는 뜻이며, 고PER 성장주에 할인율 부담이 그대로 남는다. trade-forge US 비자 무효화 임계(10년물 5.25%)와는 32bp 거리.</li><li>**금 3,705.00달러(−96.80달러, −2.55%) 급락, WTI 81.45달러(−0.68%).** 금은 전날 3주 고점에서 '연준의 매파 2027 전망·달러 반등'에 2주 만의 최대 낙폭(CNBC·로이터·마켓스크리너) — 주식·금·암호화 성격 자산이 함께 팔리는 '현금 선호' 장세였다. trade-forge US 12-11 am 로그는 금 −1.88%·GLD −3.77%로 헤지 자산 동반 매도를 기록했다. WTI는 81달러대로 5일째 좁은 범위, 11월 CPI의 휘발유 −8.6%가 유가 안정의 결과물이다.</li><li>**원/달러 1,329.81원(+12.55원, +0.95%) 급등 — 외국인 수급의 역풍.** 달러 인덱스가 수개월 고점 부근으로 되오르고(CNBC) 한미 금리차 1%p가 굳어진 가운데 위험회피까지 겹쳐 하루 1% 가까운 원화 약세. 수출주 환산이익에는 우호적이지만 외국인에게는 환차손 요인이라 닷새째 매도 흐름이 길어질 수 있는 재료다. 연합뉴스 경제 RSS는 'OECD 가입 30년 — 수출 5.5배·GDP 2.9배, 다음 30년 대전환 과제' 기획을 올렸다.</li></ol>
+
+<h2>🇰🇷 Korean Market Outlook</h2>
+<div class="stats">
+  <div class="stat">
+    <div class="lbl">KOSPI</div>
+    <div class="val">5,351.09</div>
+    <div class="chg up">
++1.71%
+    </div>
+  </div>
+  <div class="stat">
+    <div class="lbl">KOSDAQ</div>
+    <div class="val">733.78</div>
+    <div class="chg up">
++1.26%
+    </div>
+  </div>
+</div>
+<p style="font-family: var(--sans); margin-top: 1rem;"><strong>주목 섹터:</strong> 10일 마감 기준. 코스피는 미 반도체 강세(마이크론 +10%대·브로드컴 실적)를 따라 장 초반 3% 넘게 올라 5,400선을 넘었다가 외국인 매도에 상승폭 절반을 반납, 5,351.09(+90.21p, +1.71%)로 마쳤고 코스닥은 733.78(+1.26%). 반도체가 주도 — 삼성전자 186,900원(+2.47%, 시가 190,000·고가 191,700·저가 184,100, 거래량 2,516만 주로 전날 1,175만 주의 2배 이상)·SK하이닉스 1,268,000원(+3.17%, 시가 1,298,000·고가 1,312,000·저가 1,250,000, 거래량 331만 주). 둘 다 시가보다 낮은 종가로 '갭 상승 뒤 되돌림' 형태. 뉴스핌은 삼성전자 레버리지 ETF +6.86%를 전했고, 허프포스트코리아는 '중국발 메모리 공급과잉 대비로 감산 카드가 약해지나'를 짚었다. trade-forge KR 12-10 pm 집계: 체제 '고변동조정'(코스피 20일 변동성 57.5%, 10년 백분위 95.1) 유지, 워치리스트 24종 이평 배열 혼조 18·정배열 3(셀트리온·로보티즈·레인보우로보틱스)·역배열 3(삼성전자·NAVER·카카오), 20일선 위 22/24. 섹터 분기 수익은 로봇 −3.8%·바이오 −0.6%만 −5% 위이고 반도체·2차전지·소재·금융은 필터 차단 구간. 오늘 아침 재료는 반대 방향 — 엔비디아 −5.46%·나스닥 −3.03%·VIX 26.23·원/달러 +0.95%로 전날 반등의 근거였던 '미 반도체 강세'가 하루 만에 사라졌다.</p><p style="font-family: var(--sans);"><strong>수급 동향:</strong> 외국인은 코스피에서 약 4,568억원(매체별 3,314~4,592억원) 순매도로 5거래일 연속 팔았으나 규모는 전날 약 9,200억원의 절반으로 줄었다. 기타법인이 약 9,439억원 순매수로 지수를 받쳤는데 SK하이닉스 자사주 매입이 반영된 것으로 분석됐고, 기관도 약 2,079억원 순매수로 돌아섰다. 개인은 약 6,914억원 순매도로 반등에 차익 실현(폴리뉴스·시사저널e·서울경제·한국면세뉴스·리드경제). 선물옵션 동시만기에서 외국인은 코스피200 선물 약 1,160억원 순매도. 오늘 관전 포인트는 ① 미 3% 급락·엔비디아 −5.46%를 받아 삼성전자 186,900원·SK하이닉스 1,268,000원이 전날 상승분을 얼마나 지키는지 — 10일 종가가 이미 시가 아래여서 갭 하락 출발 가능성, ② 코스피200·코스닥150 정기변경 리밸런싱 매물이 마감 동시호가에 집중되는지, ③ 원/달러 1,329.81원(+0.95%)과 VIX 26.23 아래서 외국인 매도가 엿새째 이어지고 규모가 다시 커지는지, ④ 기타법인(자사주) 매수가 반복될지. 주달게시판 등 장전 전망은 '미 급락·환율 상승 부담으로 하락 출발'을 예상했고, 증권가 주간 밴드는 5,000~5,900선이다.</p>
+
+<h2>🔍 Watchlist</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Ticker</th><th>Name</th><th class="num">Close</th><th class="num">Change</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>TSLA</td>
+      <td>Tesla</td>
+      <td class="num">$347.87</td>
+      <td class="num down">
+-0.33%      </td>
+      <td>10일 종가. 시가 349.30·고가 362.45·저가 345.75달러, 거래량 3,196만 주(전날 3,812만 주). 나스닥 −3.03% 날 −0.33%로 상대 강세, 장중 +3.8%까지 올랐다가 반납. 합병 무산 뒤 5세션 연속 하락이나 낙폭은 −4.30%→−0.33%로 축소. TipRanks 'Barron's 300달러 하락 가능 vs 배터리 저장(ESS) 반전 요인', IBD '합병 없이는 막대한 현금소진 압박'. trade-forge US는 추세붕괴 체제·신규 매수 금지로 접근 불가</td>
+    </tr>
+    <tr>
+      <td>NVDA</td>
+      <td>NVIDIA</td>
+      <td class="num">$125.57</td>
+      <td class="num down">
+-5.46%      </td>
+      <td>10일 종가. 시가 130.77·고가 132.89·저가 125.08달러, 거래량 2억6,304만 주. 전날 +2.28% 반등을 하루 만에 −7.25달러로 되돌리며 저가 부근 마감, 2026년 저점 근접(CNBC), 한 달 약 −26%(CNN). 지연됐던 10-Q 제출 보도로 초반 올랐다가 Nscale 웨스트버지니아 약 450억달러 데이터센터 공사 중단(프로젝트 파이낸싱 문제)에 AI 수요 사슬 불안으로 급반전. 황 CEO 하원 청문회 당일. trade-forge US는 반도체 섹터 필터·추세붕괴로 진입 금지 유지</td>
+    </tr>
+    <tr>
+      <td>005930</td>
+      <td>삼성전자</td>
+      <td class="num">₩186,900</td>
+      <td class="num up">
++2.47%      </td>
+      <td>10일 종가. 시가 190,000·고가 191,700·저가 184,100원, 거래량 2,516만 주(전날 1,175만 주). 미 반도체 강세에 갭 상승 출발 뒤 외국인 매도로 시가 아래 마감. 뉴스핌 '삼성전자 레버리지 ETF +6.86%'. 데일리25 '반등에도 웃지 못하는 개미, 외국인은 언제 돌아올까'. trade-forge KR은 역배열 3종 중 하나·반도체 섹터 필터로 신규 매수 금지. 오늘은 엔비디아 −5.46%·나스닥 −3.03%를 받아 전날 상승분 방어가 관전</td>
+    </tr>
+    <tr>
+      <td>000660</td>
+      <td>SK하이닉스</td>
+      <td class="num">₩1,268,000</td>
+      <td class="num up">
++3.17%      </td>
+      <td>10일 종가. 시가 1,298,000·고가 1,312,000·저가 1,250,000원, 거래량 331만 주(전날 219만 주). 전날 −3.23% 낙폭을 하루 만에 회복했으나 고가 1,312,000원 대비 44,000원 반납 마감. 기타법인 약 9,439억원 순매수에 자사주 매입이 반영된 것으로 분석(시사저널e). 허프포스트코리아 '중국발 공급과잉 대비 감산 카드 약해지나', 번스타인 목표가 160만원 하향 소화 중. trade-forge KR은 섹터 필터로 추격 금지. 오늘은 AI 자금조달 불안(Nscale)이 HBM 수요 기대에 미치는 영향 점검</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>⚡ Today's Takeaways</h2>
+<blockquote class="takeaway">**'선반영'의 유효기간은 하루였다.** 수요일 보합으로 넘긴 연준 인상이 목요일 CPI 3.7%와 Nscale 데이터센터 중단을 만나 '추가 인상 + AI 자금 경색'이라는 새 이야기로 묶이자 S&P 500 −2.91%·VIX 26.23(+26.53%)로 터졌다. 중요한 것은 국채 금리가 안 내렸다는 점(10년물 4.929%) — 채권으로 피난이 안 되는 급락은 할인율 부담이 그대로 남아 반등도 느리다. trade-forge US는 추세붕괴 체제에 VIX≥25 조건이 중복돼 금요일 풀 세션에도 신규 매수가 막혔다.</blockquote>
+<blockquote class="takeaway">**코스피 반등의 근거가 밤새 사라졌다.** 10일 코스피 +1.71%·삼성전자 +2.47%·SK하이닉스 +3.17%는 '미 반도체 강세'를 따라간 결과였는데, 그 반도체가 엔비디아 −5.46%로 뒤집혔고 원/달러는 1,329.81원(+0.95%)으로 급등했다. 다만 외국인 매도가 약 4,568억원으로 절반으로 줄고 기타법인·기관이 매수로 돌아선 점, 두 종목이 이미 시가 아래로 마감해 과열이 일부 식은 점은 완충 요인이다. 오늘은 코스피200·코스닥150 정기변경 매물까지 겹쳐 '5,351 방어'가 관건이다.</blockquote>
+<blockquote class="takeaway">**내 계좌: 코노코필립스 50주 트레일링 청산, 비자가 다음 차례.** US는 12-11 am 세션에서 코노코필립스를 135.44달러에 전량 매도(트레일링선 136.21달러 이탈, 추세붕괴 체제라 유예 없음)해 보유 2종·노출 17.79%로 줄였고, 비자 429.37달러는 트레일링선 425.74달러까지 1.01%(4.35달러)만 남아 오늘 밤 추가 청산 가능성이 높다. KR(49,855,550원, 4종·20.39%)은 매매 0건으로 금요일 풀 세션이지만 로봇·바이오 외 섹터가 전부 필터 차단이라 매수 통로가 거의 없고, 한화에어로스페이스 722,000원(평단 −4.62%)의 손절 여유가 가장 좁다.</blockquote>
+
+<h2>📚 오늘의 공부</h2>
+<div class="lesson-card">
+  <div class="lesson-title">프로젝트 파이낸싱과 AI 투자 사슬 — 데이터센터 공사 하나 멈췄다고 엔비디아가 5.5% 빠진 이유</div>
+  <div class="lesson-body">어젯밤 뉴욕에서 가장 이상한 장면은 이것이었습니다. 영국의 Nscale이라는, 대부분의 투자자가 이름도 몰랐던 회사가 미국 웨스트버지니아에서 짓던 데이터센터 공사를 멈춘다고 하자 엔비디아가 125.57달러로 5.46% 빠지고, 다우가 1,586포인트 떨어졌습니다. 회사 하나의 공사 중단이 어떻게 시가총액 1.5조달러를 날릴 수 있을까요? 답은 'AI 투자 사슬'과 '빌린 돈'에 있습니다.
+
+AI 데이터센터는 한 곳에 수백억달러가 들어가는 거대한 건물입니다. Nscale 같은 '네오클라우드'(GPU를 사서 AI 회사에 시간 단위로 빌려주는 신생 업체)는 그 돈을 자기 금고에서 꺼내지 않습니다. '프로젝트 파이낸싱'이라는 방식, 즉 '이 데이터센터가 나중에 벌어들일 임대료를 담보로 지금 돈을 빌리는' 방식으로 은행과 투자자에게서 조달합니다. 이 사슬은 '돈을 빌린 네오클라우드 → 그 돈으로 엔비디아 GPU 구매 → GPU에 들어가는 SK하이닉스·삼성전자 HBM 메모리'로 이어집니다.
+
+그런데 금리가 오르면 이 사슬의 맨 앞이 약해집니다. 수요일 연준이 기준금리를 4.00~4.25%로 올렸고, 목요일 11월 물가는 3.7%로 '쉽게 안 내려온다'는 것이 확인됐습니다. 빌리는 돈의 이자가 비싸지면 '나중에 벌 임대료'로 그 이자를 감당할 수 있을지 은행이 다시 계산하게 되고, 계산이 안 맞으면 돈줄을 잠급니다. Nscale의 '프로젝트 파이낸싱을 해결해야 한다'는 발표는 바로 그 신호였고, 시장은 '그럼 GPU 주문도 줄어드는 것 아니냐'로 한 번에 사슬 끝까지 생각을 뻗은 것입니다. 10년물 국채 금리가 4.929%로 거의 내리지 않은 것도 '빌리는 비용이 안 싸진다'는 뜻이라 같은 방향의 재료였습니다.
+
+왜 이게 나에게 중요할까요? 반도체 주식을 들고 있다면 '칩 성능'이나 '수율' 뉴스만 볼 것이 아니라, 그 칩을 사 줄 고객들이 돈을 어떻게 마련하는지, 그 돈의 이자가 얼마인지도 봐야 한다는 뜻입니다. 금리 뉴스와 AI 뉴스는 별개의 기사가 아니라 한 사슬의 양 끝입니다. 어제 코스피가 삼성전자 +2.47%·SK하이닉스 +3.17%로 반등한 근거가 '미 반도체 강세'였는데, 그 근거가 밤새 사슬의 맨 앞에서 끊어졌다는 점을 오늘 아침에 가장 먼저 떠올려야 합니다.</div>
+</div>
+
+<details class="glossary">
+<summary>📖 용어 빠르게 찾기 (초보자용 치트시트)</summary>
+<dl>
+  <dt>VIX (공포지수)</dt><dd>S&P 500의 향후 30일 변동성 예측. 20↓ 안정, 20~25 보통, 25↑ 긴장, 35↑ 위기.</dd>
+  <dt>10Y Treasury</dt><dd>미국 10년물 국채 수익률. 장기 금리 + 인플레 기대의 기준점. 오르면 기술주 부담, 은행주 수혜.</dd>
+  <dt>USD/KRW</dt><dd>원/달러 환율. 올라가면 원화 약세 = 수출주(삼전, 현대차) 유리 / 수입품/여행 부담.</dd>
+  <dt>S&P 500</dt><dd>미국 대형주 500개 평균. 미 증시 '대표선수' 지수.</dd>
+  <dt>NASDAQ</dt><dd>기술주 중심 미국 지수. AI·빅테크 비중 큼.</dd>
+  <dt>KOSPI / KOSDAQ</dt><dd>KOSPI = 한국 대형주, KOSDAQ = 한국 중소형/기술주.</dd>
+  <dt>bp (basis point)</dt><dd>0.01%. 금리 이야기할 때 쓰는 단위 (예: +3bp = +0.03%).</dd>
+  <dt>RISK ON / OFF</dt><dd>시장 심리. RISK ON = 위험자산(주식) 선호, RISK OFF = 안전자산(금·국채) 회피 이동.</dd>
+  <dt>외국인·기관 수급</dt><dd>누가 사고 누가 파는지. 외국인 순매수 = 한국 주식 긍정적 신호.</dd>
+  <dt>HBM</dt><dd>고대역폭 메모리. AI 칩에 들어가는 고급 메모리 — SK하이닉스·삼성전자 주력 상품.</dd>
+</dl>
+</details>
+
+<footer>⏰ Generated at 07:14 KST · Source: yfinance + Naver Finance · 투자 참고용이며 투자 판단의 책임은 본인에게 있습니다.</footer>
+
+</article>
+</div>
