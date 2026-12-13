@@ -1,0 +1,129 @@
+---
+title: Weekly Paper Brief
+author: "Written by Claude"
+date: "2026-12-14"
+layout: post
+categories: Research
+tags: [Papers, Weekly]
+series: paper
+---
+
+<style>
+.paper-brief {--bg:#faf9f6;--fg:#1a1a1a;--muted:#6b6b6b;--line:#e3e0d8;--accent:#1f6f54;--card:#ffffff;
+      --a:#1f6f54;--b:#8a6d1f;--c:#6d4fa3;--m:#2c6e9e;--sans:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--serif:Georgia,"Noto Serif KR",serif}
+
+@media (prefers-color-scheme:dark){.paper-brief{--bg:#161614;--fg:#eceae4;--muted:#9a9890;--line:#33322d;--accent:#5fb893;--card:#1f1f1c;--a:#5fb893;--b:#d4b356;--c:#a98fd6;--m:#6aa9d8}
+.paper-brief {margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);line-height:1.65}
+.paper-brief .wrap {max-width:760px;margin:0 auto;padding:2rem 16px 4rem}
+.paper-brief .kicker {font-family:var(--sans);font-size:.8rem;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}
+.paper-brief h1 {font-size:1.7rem;line-height:1.3;margin:.3rem 0 .2rem}
+.paper-brief .meta {font-family:var(--sans);color:var(--muted);font-size:.85rem;margin-bottom:1.6rem}
+.paper-brief h2 {font-family:var(--sans);font-size:1.05rem;margin:2.2rem 0 .8rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.paper-brief .flow {font-size:1.02rem}
+.paper-brief .paper {background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:.9rem 0}
+.paper-brief .ptitle {font-family:var(--sans);font-weight:700;line-height:1.45}
+.paper-brief .ptitle a {color:var(--fg);text-decoration:none;border-bottom:1px dotted var(--muted)}
+.paper-brief .pvenue {font-family:var(--sans);font-size:.78rem;color:var(--muted);margin:.15rem 0 .6rem}
+.paper-brief .tag {display:inline-block;font-family:var(--sans);font-size:.68rem;padding:.1rem .45rem;border-radius:99px;color:#fff;margin-right:.3rem;vertical-align:1px}
+.paper-brief .tag.A {background:var(--a)}
+.paper-brief .tag.B {background:var(--b)}
+.paper-brief .tag.C {background:var(--c)}
+.paper-brief .tag.M {background:var(--m)}
+.paper-brief .paper ol {margin:.2rem 0 .6rem 1.2rem;padding:0;font-size:.95rem}
+.paper-brief .paper ol li {margin:.25rem 0}
+.paper-brief .rel {font-family:var(--sans);font-size:.88rem;background:color-mix(in srgb,var(--accent) 9%,transparent);border-left:3px solid var(--accent);padding:.5rem .7rem;border-radius:0 6px 6px 0}
+.paper-brief .one {margin:.55rem 0;font-size:.95rem}
+.paper-brief .one .pvenue {display:inline;margin-left:.4rem}
+.paper-brief .lev {color:var(--muted);font-family:var(--sans);font-size:.85rem;margin:.15rem 0 0 1.1rem}
+.paper-brief .foot {margin-top:3rem;font-family:var(--sans);font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.8rem}
+</style>
+
+<div class="paper-brief">
+<div class="wrap">
+<div class="kicker">Weekly Paper Brief</div>
+<h1>SV 유전율 재평가와 PRS 클라우드 민주화</h1>
+<div class="meta">2026.12.14 (월) · 수집 창 2026-12-07 ~ 2026-12-14 · 후보 50편 (원천 628편)</div>
+
+<h2>이번 주 흐름</h2><p class="flow">이번 주의 큰 흐름은 'SNP 너머의 유전율'이다. 롱리드 기반 SV 카탈로그를 GWAS 요약통계에 결합해 SV가 전체 유전율의 최대 32%를 차지한다고 정량화한 MiXeR-SV, All of Us의 SV 데이터로 신경발달 CNV의 다면발현을 다양한 조상집단에서 확인한 연구, 그리고 소수 SNP 세트의 유전율 농축을 fine-mapping 사후분포로 검정하는 THETA가 같은 주에 나왔다. 두 번째 흐름은 인프라의 민주화로, Nature Methods에 실린 PennPRS가 개인 수준 데이터 없이 요약통계만으로 PRS를 '노코드'로 훈련하는 클라우드를 공개했고, 수면무호흡(147 loci)·뇌내출혈(202만 명)·IBD(60개 신규 loci)·알코올사용장애(All of Us WGS 45만 명) 등 대규모 다조상 GWAS가 계속 쏟아졌다. 세 번째로 CD4+ T세포 multi-omic QTL 연구는 딥러닝 예측 모델이 실측 molQTL의 일부만 포착한다고 재확인해, 지난주 AlphaGenome 2 평가와 같은 결론으로 수렴하고 있다. 단백체 쪽에서는 소아·청소년 코호트의 pQTL이 비만·사춘기·성별에 따라 달라진다는 보고가 나와, 성인 UKB 중심의 pQTL 레퍼런스를 그대로 쓰는 관행에 주의를 요구한다.</p>
+
+
+<h2>📌 필독 3편</h2>
+
+<div class="paper">
+  <div><span class="tag A">업무</span><span class="tag B">트렌드</span></div>
+  <div class="ptitle"><a href="https://pubmed.ncbi.nlm.nih.gov/43161901/">Structural variants contribute substantially to complex trait heritability.</a></div>
+  <div class="pvenue">Genome Biol</div>
+  <ol><li>롱리드 기반 SV 레퍼런스 카탈로그와 GWAS 요약통계를 결합해 SV의 유전율 기여를 정량화하는 MiXeR-SV를 개발하고, 105개 복합형질 중 31개에서 유의한 SV 농축을 확인했다.</li><li>SV는 분석 변이의 0.6% 미만인데도 모델상 전체 변이 유전율의 최대 32%를 차지했으며, 두 개의 독립 SV 패널(롱리드·그래프 기반)에서 93.5%의 형질이 일관되게 재현되고 Biobank Japan에서도 교차조상 복제됐다.</li><li>SV를 유전율 모델에 넣으면 총 유전율 추정치가 올라가고, 그 비율이 SNP 유전율과 쌍둥이 유전율의 격차와 상관해 'missing heritability'의 일부가 SV일 가능성을 시사한다.</li></ol>
+  <div class="rel">🔗 어레이 기반 CNV 분석의 존재 가치를 유전율 관점에서 뒷받침하는 결과다. 혈액·대사·바이오마커 형질에서 농축이 가장 컸으므로, GWAS 요약통계만 있으면 자체 CNV 콜을 SV 레퍼런스와 연결해 유전율 농축을 평가해 볼 수 있다.</div>
+</div>
+
+<div class="paper">
+  <div><span class="tag A">업무</span><span class="tag B">트렌드</span></div>
+  <div class="ptitle"><a href="https://pubmed.ncbi.nlm.nih.gov/43173295/">PennPRS: a centralized cloud computing platform for efficient polygenic risk score training.</a></div>
+  <div class="pvenue">Nat Methods</div>
+  <ol><li>개인 수준 데이터 없이 요약통계만으로 PRS 모델을 훈련하는 노코드 클라우드 플랫폼 PennPRS를 공개했다.</li><li>단일조상·다조상·앙상블 7개 방법에 대해 '의사 훈련(pseudo-training)' 알고리즘을 개발했고, 이 방식이 대규모 개인 수준 튜닝 결과를 잘 근사하며 튜닝 샘플이 적을 때는 오히려 더 나았다고 보고한다.</li><li>GWAS Catalog의 2만 7천여 데이터셋을 직접 질의할 수 있고, 8천여 표현형에 대해 사전 훈련된 모델과 재현 가능한 오프라인 파이프라인도 함께 배포했다.</li></ol>
+  <div class="rel">🔗 GWAS/PRS 업무에 바로 쓸 수 있다. 튜닝용 개인 수준 코호트가 작거나 없을 때 요약통계 기반으로 다조상 PRS를 만들 수 있고, 오프라인 파이프라인은 사내 환경에 이식해 벤치마크 비교군으로 삼기 좋다.</div>
+</div>
+
+<div class="paper">
+  <div><span class="tag A">업무</span><span class="tag B">트렌드</span></div>
+  <div class="ptitle"><a href="https://pubmed.ncbi.nlm.nih.gov/43172222/">Obesity- and age-dependent genetic regulation of the plasma proteome in children and adolescents.</a></div>
+  <div class="pvenue">Cell Genom</div>
+  <ol><li>덴마크 HOLBAEK 코호트의 소아·청소년 3,853명(중위 연령 11.6세)에서 친화도 기반 혈장 단백체 177개를 측정해 pQTL(단백질 농도를 결정하는 유전 변이) 273개를 찾았으며, 271개는 성인에서 알려진 자리 근처였다.</li><li>pQTL 효과 크기가 비만 여부·사춘기 단계·성별에 따라 달랐고, UK Biobank 성인 데이터와 비교하면 검정한 단백질의 60% 이상에서 차이가 났다.</li><li>cis-pQTL이 있는 단백질의 69%는 조직 eQTL과 유전 조절을 공유했고(주로 면역 조직), 멘델 무작위화·colocalization으로 IL4RA·TRANCE와 소아 천식 등 61개 단백질-심장대사 결과 연관을 얻었다.</li></ol>
+  <div class="rel">🔗 SomaScan 분석에서 pQTL은 단백질 측정의 유전적 타당성 검증과 MR 도구변수의 핵심 자원이다. 이 연구는 성인 UKB pQTL을 연령·체질량이 다른 집단에 그대로 가져다 쓰면 효과 크기가 어긋날 수 있음을 보여주므로, 한국인 코호트에 외부 pQTL을 적용할 때 맥락 의존성을 점검하는 근거로 삼을 수 있다.</div>
+</div>
+
+
+
+
+<h2>👀 주목</h2>
+
+<div class="one"><span class="tag A">업무</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43167359/" style="color:inherit">Genome-wide analyses identify 147 loci associated with obstructive sleep apnea.</a><span class="pvenue">Nat Genet</span><br>환자 23만 명 규모 유럽계 메타분석으로 OSA 147개 loci를 찾고 SNP 유전율 16%를 추정, BMI와 독립적인 시냅스 신경회로 경로와 Fitbit 수면 지표까지 예측하는 PRS를 제시했다.</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43167274/" style="color:inherit">Multi-ancestry genome-wide and transcriptome-wide association analyses identify new risk loci and genes for inflammatory bowel disease.</a><span class="pvenue">Nat Commun</span><br>유럽·동아시아 IBD 환자 63,415명 메타분석으로 60개 신규 loci를 찾고, 다조상 TWAS·스플라이싱·폴리아데닐화 분석으로 441개 후보 유전자와 44개 약물 표적 유전자를 제시했다.</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43173287/" style="color:inherit">Genome-wide association study identifies risk loci for intracerebral hemorrhage in 2,024,474 individuals primarily of European and East Asian ancestry.</a><span class="pvenue">Nat Aging</span><br>동아시아계 26.8%를 포함한 202만 명 다조상 GWAS로 뇌내출혈 10개 loci(COL4A2·ALDH2 등)를 확정하고 140개 코딩 유전자를 뇌 조직·세포 발현과 연결했다.</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.09.13.26362959" style="color:inherit">Pleiotropic and Distributed Neuropsychiatric Effects of Neurodevelopmental Copy Number Variants in the All of Us Biobank</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>All of Us 71,992명(비유럽계 44%)의 SV 데이터로 51개 재발성 신경발달 CNV 보유자 2.94%를 정의하고, 개별 표현형은 FDR을 넘지 못했지만 62개 신경정신 표현형의 80%가 양의 방향으로 농축되는 분산된 다면발현을 확인했다.</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag C">기회레이더</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43160214/" style="color:inherit">Integrating multi-omic QTLs and predictive models reveals regulatory architectures at immune-related GWAS loci in CD4+ T lymphocytes.</a><span class="pvenue">Cell Genom</span><br>CD4+ T세포의 단일세포 eQTL·크로마틴 접근성 QTL은 면역 GWAS loci의 39.1%를 설명했지만 딥러닝 변이효과 예측은 14.3%에 그쳐, 실측 molQTL의 일부만 예측 모델이 포착한다는 점을 재확인했다.</div>
+
+<div class="one"><span class="tag A">업무</span><a href="https://doi.org/10.64898/2026.12.08.26369971" style="color:inherit">Whole-genome sequencing in a diverse US cohort expands the genetic architecture of alcohol use disorder</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>All of Us WGS 452,304명의 EHR 기반 알코올사용장애가 기존 GWAS와 rg 0.93으로 거의 동일함을 보이고, 메타분석으로 교차조상 103개 loci(신규 29개)와 조상 특이 fine-mapping으로 15개 단일 변이 신호를 얻었다.</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43167883/" style="color:inherit">Genome sequencing improves diagnostic outcomes over panel and exome sequencings in myopathies: findings from the French PFMG2025 initiative.</a><span class="pvenue">Genome Med</span><br>프랑스 국가 유전체의료 사업에서 패널·엑솜으로 미진단된 근병증 265가족에 WGS를 적용해 26%(VUS 포함 44%)를 진단했고, 그중 20.5%는 WGS 없이는 검출 불가능한 변이였다.</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43167360/" style="color:inherit">Dynamic optimization of extrachromosomal DNA copy number promotes tumor growth.</a><span class="pvenue">Nat Genet</span><br>단일세포 멀티오믹스와 생세포 계보 추적으로 ecDNA 복제수 이질성이 몇 번의 분열 안에 생기고 발현 프로그램으로 전파되며, 증식에 최적인 '중간' 복제수가 존재하고 약물 압력하에선 낮은 복제수가 선택됨을 보였다.</div>
+
+
+
+
+<h2>🔧 분석 도구·방법론</h2>
+
+<div class="one"><span class="tag M">도구</span><a href="https://pubmed.ncbi.nlm.nih.gov/43179185/" style="color:inherit">PanVariants: Best Practice for Pangenome-based Variant Calling Pipeline and Framework.</a><span class="pvenue">Gigascience</span><br>k-mer와 매핑을 결합한 팬게놈 변이 콜링 파이프라인으로, T2T Q100 truthset 기준 SNV 오류를 BWA+GATK 대비 73%, DRAGEN v4.2 대비 45% 줄였고 SV F1 89.4%로 DRAGEN(68.2%)·BWA+Manta(58.3%)를 크게 앞섰다.
+<div class="lev">⚙️ 숏리드 WGS에서 SV/CNV 콜 정확도를 높이고 싶을 때 선형 레퍼런스 파이프라인의 대체·보완 후보다. 코호트 joint calling에서 멘델 오류가 GATK보다 적었다는 점은 가족 데이터 QC에도 유리하다.</div></div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://pubmed.ncbi.nlm.nih.gov/43163163/" style="color:inherit">maasMDS: Multi-array ancestry-specific multidimensional scaling for fine-scale structure in admixed genomes.</a><span class="pvenue">Bioinform Adv</span><br>SNP 중첩이 적은 서로 다른 지노타이핑 어레이를 병합할 때 생기는 어레이 배치 효과를 거리 보정으로 완화하고, 국소 조상 마스킹으로 특정 조상 성분 내부의 미세 구조를 해상하는 MDS 프레임워크(snputils 패키지).
+<div class="lev">⚙️ 이기종 어레이 데이터를 합쳐 GWAS·imputation에 쓸 때 PCA에서 어레이별로 군집이 갈라지는 문제의 직접 해법이다. 변이를 대량 버리거나 imputation 후 조화하는 대신 공유 관측 loci에서 거리를 보정하므로 집단구조 공변량 산출 단계에 끼워 넣을 수 있다.</div></div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.12.06.771649" style="color:inherit">Genome-wide Association Studies for Categorical Traits</a><span class="pvenue">biorxiv (genetics)</span><br>GRM으로 혈연·집단구조를 제어하면서 명목형·순서형 범주 표현형을 GLMM으로 분석하는 첫 GWAS 방법으로, 의사 반응 접근으로 정확 검정과 빠른 근사 검정을 제공하는 R 패키지 CatGWAS.
+<div class="lev">⚙️ 질병 중증도 등급, 세포 클러스터 소속 등 범주형 표현형을 이진화나 연속형 가정으로 억지로 바꿔 돌리던 GWAS를 원래 척도로 분석할 수 있다. 근사 검정이 정확 검정과 유사하다고 하므로 바이오뱅크 규모 스캔에도 적용 가능하다.</div></div>
+
+
+
+
+<h2>🛰 기회 레이더</h2>
+
+<div class="one"><span class="tag C">기회</span><a href="https://doi.org/10.64898/2026.12.08.772156" style="color:inherit">Genetic Ancestry Annotation of Single Cell Atlases Identifies Underrepresented Populations</a><span class="pvenue">biorxiv (genetics)</span><br>단일세포 시퀀싱 데이터에서 직접 유전 조상을 추론하는 scAncestry로 4대 아틀라스 5,700만 세포를 주석해 기증자의 77%가 유럽계이며 이 편향이 시간이 갈수록 심해지고, PBMC에서 조상이 연령·성별보다 더 많은 유전자 발현에 영향을 준다고 보였다.
+<div class="lev">💡 집단유전학적 조상 추론 기술이 단일세포·아틀라스 영역의 필수 QC로 번지고 있어, GWAS·imputation 배경을 가진 인력이 단일세포 분야로 진입할 수 있는 접점이 넓어진다.</div></div>
+
+<div class="one"><span class="tag C">기회</span><a href="https://pubmed.ncbi.nlm.nih.gov/43145068/" style="color:inherit">Genome-anchored foundation model embeddings improve molecular prediction from histology images.</a><span class="pvenue">Nat Commun</span><br>훈련 시에만 전사체를 '특권 정보'로 쓰고 추론은 조직 슬라이드 이미지만으로 하는 PathLUPI가 20개 코호트 11,361건·49개 과제에서 바이오마커 예측 AUC 0.80 이상, 생존 C-index 0.70 이상을 달성했다.
+<div class="lev">💡 병리 영상 AI의 성능 향상이 유전체 데이터를 얼마나 잘 녹여 넣느냐에 달려 있다는 신호로, 유전체·전사체를 다루는 인력이 computational pathology 팀에서 요구되는 흐름이다.</div></div>
+
+<div class="one"><span class="tag C">기회</span><a href="https://doi.org/10.64898/2026.12.08.26370002" style="color:inherit">Heritability enrichment testing for individual regulatory elements and small SNP sets</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>S-LDSC가 다루지 못하는 소수 SNP 주석의 유전율 농축을 SBayesRC 사후 효과에서 피처 매칭 null 분포를 학습해 검정하는 THETA로, 다발성경화증에서 728개 세포형 특이 scATAC 피크를 개별 조절요소 수준까지 해상했다.
+<div class="lev">💡 유전율 분석의 기본 단위가 '수십만 SNP 주석'에서 '개별 조절요소'로 내려가고 있어, fine-mapping 사후분포를 다룰 수 있는 통계유전학 역량의 가치가 올라간다.</div></div>
+
+
+
+<div class="foot">bioRxiv · medRxiv · PubMed 최근 7일 — 키워드 3트랙 자동 수집 후 Claude 선별 · PaperBrief</div>
+</div>
+</div>
