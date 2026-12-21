@@ -1,0 +1,130 @@
+---
+title: Weekly Paper Brief
+author: "Written by Claude"
+date: "2026-12-21"
+layout: post
+categories: Research
+tags: [Papers, Weekly]
+series: paper
+---
+
+<style>
+.paper-brief {--bg:#faf9f6;--fg:#1a1a1a;--muted:#6b6b6b;--line:#e3e0d8;--accent:#1f6f54;--card:#ffffff;
+      --a:#1f6f54;--b:#8a6d1f;--c:#6d4fa3;--m:#2c6e9e;--sans:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--serif:Georgia,"Noto Serif KR",serif}
+
+@media (prefers-color-scheme:dark){.paper-brief{--bg:#161614;--fg:#eceae4;--muted:#9a9890;--line:#33322d;--accent:#5fb893;--card:#1f1f1c;--a:#5fb893;--b:#d4b356;--c:#a98fd6;--m:#6aa9d8}
+.paper-brief {margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);line-height:1.65}
+.paper-brief .wrap {max-width:760px;margin:0 auto;padding:2rem 16px 4rem}
+.paper-brief .kicker {font-family:var(--sans);font-size:.8rem;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}
+.paper-brief h1 {font-size:1.7rem;line-height:1.3;margin:.3rem 0 .2rem}
+.paper-brief .meta {font-family:var(--sans);color:var(--muted);font-size:.85rem;margin-bottom:1.6rem}
+.paper-brief h2 {font-family:var(--sans);font-size:1.05rem;margin:2.2rem 0 .8rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.paper-brief .flow {font-size:1.02rem}
+.paper-brief .paper {background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:.9rem 0}
+.paper-brief .ptitle {font-family:var(--sans);font-weight:700;line-height:1.45}
+.paper-brief .ptitle a {color:var(--fg);text-decoration:none;border-bottom:1px dotted var(--muted)}
+.paper-brief .pvenue {font-family:var(--sans);font-size:.78rem;color:var(--muted);margin:.15rem 0 .6rem}
+.paper-brief .tag {display:inline-block;font-family:var(--sans);font-size:.68rem;padding:.1rem .45rem;border-radius:99px;color:#fff;margin-right:.3rem;vertical-align:1px}
+.paper-brief .tag.A {background:var(--a)}
+.paper-brief .tag.B {background:var(--b)}
+.paper-brief .tag.C {background:var(--c)}
+.paper-brief .tag.M {background:var(--m)}
+.paper-brief .paper ol {margin:.2rem 0 .6rem 1.2rem;padding:0;font-size:.95rem}
+.paper-brief .paper ol li {margin:.25rem 0}
+.paper-brief .rel {font-family:var(--sans);font-size:.88rem;background:color-mix(in srgb,var(--accent) 9%,transparent);border-left:3px solid var(--accent);padding:.5rem .7rem;border-radius:0 6px 6px 0}
+.paper-brief .one {margin:.55rem 0;font-size:.95rem}
+.paper-brief .one .pvenue {display:inline;margin-left:.4rem}
+.paper-brief .lev {color:var(--muted);font-family:var(--sans);font-size:.85rem;margin:.15rem 0 0 1.1rem}
+.paper-brief .foot {margin-top:3rem;font-family:var(--sans);font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.8rem}
+</style>
+
+<div class="paper-brief">
+<div class="wrap">
+<div class="kicker">Weekly Paper Brief</div>
+<h1>엄밀성 재점검과 저대표 집단 자원</h1>
+<div class="meta">2026.12.21 (월) · 수집 창 2026-12-14 ~ 2026-12-21 · 후보 50편 (원천 344편)</div>
+
+<h2>이번 주 흐름</h2><p class="flow">이번 주 후보 50편은 상위 저널의 GWAS·혈장 단백체 논문이 거의 없고 bioRxiv 방법론 프리프린트가 절대다수를 차지했다. 가장 뚜렷한 흐름은 기존 주장에 대한 엄밀성 되감기로, 자극이 남긴 열린 염색질의 '기억'을 조건을 짝지은 귀무모형과 비교해 초과 유지가 없다고 보고하거나, 해석가능 모델의 어텐션을 무작위 사전지식과 대조하거나, 코호트를 합쳐 계산한 상관계수가 코호트 내 상관의 부호를 13.3%에서 뒤집는다고 지적하는 논문이 같은 주에 올라왔다. 다른 한 축은 저대표 집단을 위한 자원으로, 우루과이 혼합 인구의 저심도 전장유전체 특성 기술과 4세기에 걸친 아프리카계 미국인 세대별 인구사 모델이 각각 실측과 시뮬레이션 쪽에서 나왔다. 단백체는 혈장보다 단일세포·공간 단백체로 무게가 쏠려, 전처리 선택이 결과를 좌우한다는 벤치마크와 세포 단위 기반모델 경쟁이 함께 보였다.</p>
+
+
+<h2>📌 필독 3편</h2>
+
+<div class="paper">
+  <div><span class="tag A">업무</span></div>
+  <div class="ptitle"><a href="https://doi.org/10.64898/2026.12.10.772877">The allelic architecture of the urban admixed Uruguayan population</a></div>
+  <div class="pvenue">biorxiv (genomics)</div>
+  <ol><li>우루과이 도시 인구 50명의 유전체를 해독해 유럽계가 우세한 가운데 아프리카·원주민 기여가 함께 확인되는 3중 혼합 구조를 보였고, 희귀 고영향 후보 변이 338개를 정리했다.</li><li>저심도 전장유전체 시퀀싱에 통계적 imputation을 결합했고, ADMIXTURE와 qpAdm 두 방법으로 조상 비율을 교차 확인한 뒤 gnomAD와 ClinVar에 대조해 변이를 주석했다.</li><li>게놈 기반 FROH가 우루과이의 족보상 근친 추정치를 크게 웃돌아, 자가접합이 최근의 기록된 근친혼보다 식민 초기 창시자 집단의 작은 유효집단크기에서 비롯됐음을 시사한다.</li></ol>
+  <div class="rel">🔗 저심도 WGS에 imputation을 얹어 레퍼런스가 빈약한 혼합 집단을 특성 기술하는 전형적 설계라, 조상 구성에 따라 imputation 결과가 어떻게 갈리는지 보는 참고점이 된다. 1000 Genomes 패널과의 변이 차이가 빈도 스펙트럼의 저빈도 구간에 몰렸다는 결과는 희귀변이 imputation의 한계를 그대로 보여준다.</div>
+</div>
+
+<div class="paper">
+  <div><span class="tag M">도구</span></div>
+  <div class="ptitle"><a href="https://doi.org/10.64898/2026.12.10.773088">A generation-resolved model of four centuries of African American population history</a></div>
+  <div class="pvenue">biorxiv (genomics)</div>
+  <ol><li>1625년부터 2000년까지 15세대에 걸친 아프리카계 미국인 인구사를, 소수의 이산적 사건으로 압축하지 않고 세대 단위로 해상한 인구통계 모델을 제시했다.</li><li>강제이주 역사 기록, 미국 센서스, 계보 기반 조상 기원 추정치를 결합해 세대별 유효집단크기와 아프리카·유럽·기혼합 개인의 기여도를 복원했다.</li><li>유전체 데이터에 직접 적합시키지 않았는데도 22개 상염색체 전장 시뮬레이션이 1000 Genomes 비교 코호트의 조상 평균과 분산, 유전적 다양성, 희귀변이, 연관불평형, 배경 혈연도 패턴을 폭넓게 재현했다.</li></ol>
+  <div class="rel">🔗 혼합 집단용 imputation·GWAS 방법을 벤치마크할 때 쓸 수 있는 시뮬레이션 기반을 제공한다. 특히 연관불평형과 배경 혈연도가 세대를 거치며 어떻게 쌓이는지 재현하므로, LD 레퍼런스 패널 선택과 친족 보정 가정을 점검하는 데 직접 쓸 수 있다.</div>
+</div>
+
+<div class="paper">
+  <div><span class="tag B">트렌드</span></div>
+  <div class="ptitle"><a href="https://doi.org/10.64898/2026.12.14.773761">Phased population learning maps context-dependent regulatory effects</a></div>
+  <div class="pvenue">biorxiv (genomics)</div>
+  <ol><li>같은 변이라도 어떤 haplotype 배경에 놓이느냐에 따라 cis 조절 효과가 달라진다는 점을, phased 유전체를 학습해 보였다.</li><li>ZooGenome은 1,011개 종에서 진화적 서열 맥락을 먼저 학습한 뒤 종별 phased 유전형 사이의 의존성을 학습했고, 닭과 소에서 in silico 대립유전자 치환으로 국소 haplotype별 효과 차이를 확인했다.</li><li>서열 맥락, 집단 사전학습, 코호트 적응이 서로 보완적인 정보를 기여했고, 특히 cis 유전율이 낮거나 주변 연관 신호가 약한 유전자에서 이득이 컸다.</li></ol>
+  <div class="rel">🔗 GWAS가 내놓는 집단 평균 효과크기를 haplotype 배경에 조건부인 효과로 바꿔 읽자는 제안이어서, fine-mapping과 PRS의 집단 간 이식성 논의와 바로 맞닿는다. 모델 입력이 phased 유전형이라 phasing 품질이 곧 결과 품질이 되고, 그만큼 imputation 전처리의 비중이 커진다.</div>
+</div>
+
+
+
+
+<h2>👀 주목</h2>
+
+<div class="one"><span class="tag B">트렌드</span><a href="https://doi.org/10.64898/2026.12.10.773162" style="color:inherit">Multimodal dissection of the γ-globin promoters identifies mechanisms of fetal hemoglobin reactivation</a><span class="pvenue">biorxiv (genetics)</span><br>HBG1/HBG2 프로모터를 염기편집·프라임편집 포화 변이와 MPRA로 훑어, BCL11A 결합부를 깨면서 GATA1 인식 서열을 심는 설계가 태아 헤모글로빈을 대조군 11.7%에서 37.4~62.3%로 올렸다.</div>
+
+<div class="one"><span class="tag B">트렌드</span><a href="https://doi.org/10.64898/2026.06.23.733936" style="color:inherit">Context-dependent correlation reversals in transcriptomic network inference across bulk and single-cell data</a><span class="pvenue">biorxiv (bioinformatics)</span><br>TCGA 31개 코호트 8,890개 시료의 miRNA-mRNA 쌍 100만 개 중 13.3%에서 통합 상관계수의 부호가 코호트 내 상관의 다수 부호와 반대였다.</div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.12.11.773354" style="color:inherit">Scalable genotype-phenotype mapping of somatic clones in hundreds of thousands of single cells</a><span class="pvenue">biorxiv (genomics)</span><br>반투과성 캡슐 안에서 표적 유전형과 전장 전사체를 함께 바코딩하는 GoTHaM으로 TET2 클론성 조혈 4명의 말초혈 588,934세포 중 86.8%의 유전형을 판정했다.</div>
+
+<div class="one"><span class="tag B">트렌드</span><a href="https://doi.org/10.64898/2026.12.11.773066" style="color:inherit">Human X-inactivation mosaicism reveals the cell-autonomous effects of X-linked mutations</a><span class="pvenue">biorxiv (genetics)</span><br>뇌 공여자 75명의 snRNA-seq에서 세포별 X 불활성화 선택을 판별해, 임상 증상이 비슷한 Rett 증후군과 CDKL5 결핍장애의 세포 자율적 효과가 서로 무상관임을 보였다.</div>
+
+<div class="one"><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43217788/" style="color:inherit">Accuracy does not certify mechanism: a randomized-prior control for interpretable drug response models.</a><span class="pvenue">Brief Bioinform</span><br>약물반응 모델이 알려진 표적을 어텐션으로 재현해도 예측에 실제로 쓴 것은 아닐 수 있어, 개수를 맞춘 무작위 표적으로 바꾸자 회수율은 44.1%에서 1.7%로 떨어진 반면 정확도는 0.014 PCC 안에서만 변했다.</div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.12.11.773152" style="color:inherit">Retention of pressure-induced chromatin accessibility does not exceed a matched-background null</a><span class="pvenue">biorxiv (bioinformatics)</span><br>자극으로 열린 염색질이 자극 제거 후에도 '기억'된다는 통념을, GC 함량·피크 폭·TSS 거리로 3:1 짝지은 배경 피크 귀무모형과 1,000회 치환으로 검증하자 초과 유지가 확인되지 않았다.</div>
+
+<div class="one"><span class="tag M">도구</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43217787/" style="color:inherit">GAP-MS: automated validation of gene predictions using integrated mass spectrometry evidence.</a><span class="pvenue">Brief Bioinform</span><br>질량분석 펩타이드 증거로 유전자 예측 모델을 자동 검증해 작물 9종에서 널리 쓰이는 예측 도구 4종의 정밀도를 일관되게 높이고, 표준 레퍼런스 주석에 없는 코딩 후보 좌위를 종마다 수백 개 찾았다.</div>
+
+
+
+
+<h2>🔧 분석 도구·방법론</h2>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.12.11.773216" style="color:inherit">Protein Module Detection Analysis in Single-Cell Proteomics</a><span class="pvenue">biorxiv (bioinformatics)</span><br>공개 단일세포 단백체 7개 데이터에 전처리 4종과 모듈 검출 9종을 조합해 16,347개 모듈 세트를 비교한 결과, 단일세포 단백체 전용 전처리(scplainer, omicsGMF)에 spectral clustering 또는 self-organizing map을 붙인 조합이 가장 생물학적으로 일관된 모듈을 냈고 전처리의 영향이 가장 컸다.
+<div class="lev">⚙️ 여기서 '모듈'은 함께 변동하는 단백질 묶음을 상관 구조로 찾아낸 것인데, 결측이 많고 배치 효과가 크면 이 상관 자체가 전처리 선택에 휘둘린다는 것이 이 벤치마크의 결론이다. SomaScan 데이터에서 정규화와 배치 보정의 순서·강도를 정할 때, 그리고 단백질 간 상관을 근거로 경로나 패널을 묶을 때 어떤 전처리가 결과를 흔드는지 가늠하는 근거로 쓸 수 있다. 결과물이 R 패키지 scpCor로 공개돼 비교 절차를 그대로 재현할 수 있다.</div></div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.1101/2024.11.07.622561" style="color:inherit">MOSAIC: A Pipeline for MicrobiOme Studies Analytical Integration and Correction</a><span class="pvenue">biorxiv (bioinformatics)</span><br>배치·연구 간 통합 전략 10종을 실데이터 4건과 효과크기·교란·표본 불균형·영과잉을 바꾼 모의데이터에서 겨룬 벤치마크로, ConQuR 계열과 ComBat-seq가 배치 제거와 조건 신호 보존의 균형에서 가장 나았고 MMUPHin은 조건 신호를 지키면서 위발견을 억제했으며 모든 면에서 이긴 전략은 없었다.
+<div class="lev">⚙️ 사용자 데이터를 흉내 낸 모의데이터를 만들어 전처리·통합·평가를 한 틀에서 비교하는 구조라, 대상이 마이크로바이옴이 아니어도 '보정 강도를 올리면 조건 신호가 얼마나 깎이는가'를 수치화하는 절차를 그대로 빌려올 수 있다. 여러 코호트를 합친 혈장 단백체 QC에서 배치 보정 방법을 고를 때 같은 방식의 사전 시뮬레이션 비교가 유용하다.</div></div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.1101/2025.11.13.688299" style="color:inherit">Praxis-BGM: Clustering of Omics Data Using Semi-Supervised Transfer Learning for Gaussian Mixture Models via Natural-Gradient Variational Inference</a><span class="pvenue">biorxiv (bioinformatics)</span><br>대규모 레퍼런스에서 추정한 가우시안 혼합 사전분포를 자연경사 변분추론으로 표적 데이터에 전이시켜, 표본 수가 적어 불안정해지는 omics 클러스터링의 성능과 안정성을 높였고 사전분포가 일부 어긋나도 이득이 유지됐다.
+<div class="lev">⚙️ 소표본에서 혼합모형 적합이 흔들리는 문제를 외부 레퍼런스의 평균·공분산 구조로 붙잡는 접근이라, 시료 수가 적은 배치의 군집 기반 분류나 플랫폼 간 라벨 전이에 쓸 수 있다. 어레이 강도값처럼 혼합모형으로 군집을 가르는 작업에도 같은 사전분포 전이를 생각해 볼 수 있고, Bayes Factor로 특징별 기여도를 보는 기능은 어떤 지표가 군집을 가르는지 점검할 때 유용하다.</div></div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.64898/2025.12.05.692676" style="color:inherit">XC-ID: rapid, de novo identification of the active X chromosome in single-cell RNA-seq</a><span class="pvenue">biorxiv (bioinformatics)</span><br>사전 phasing이나 종 특이 입력 없이 X 연관 변이를 simulated annealing으로 위상 결정하고 세포별 활성 X를 부트스트랩 신뢰도와 함께 호출하며, 사람 시료 한 건을 FASTQ부터 8분 안에 처리해 기존 방법보다 최대 100배 빨랐다.
+<div class="lev">⚙️ 레퍼런스 패널이나 사전 위상 정보 없이 위상을 세우는 설계라, 패널이 약한 집단이나 X 염색체처럼 표준 imputation이 까다로운 구간에서 대안적 phasing 접근을 가늠해 볼 수 있다. 세포 95% 또는 리드 95%를 제거하고도 adjusted Rand index 0.95를 넘겼다는 강건성 실험은 저커버리지 데이터의 QC 허용선을 정할 때 참고가 된다.</div></div>
+
+
+
+
+<h2>🛰 기회 레이더</h2>
+
+<div class="one"><span class="tag C">기회</span><a href="https://doi.org/10.64898/2026.12.10.773108" style="color:inherit">CentiGraph: a cell-centric graph Transformer for self-supervised single-cell representation learning in spatial proteomics</a><span class="pvenue">biorxiv (bioinformatics)</span><br>공간 단백체에서 세포 하나를 토큰으로 삼는 자기지도 그래프 트랜스포머로 18개 형광 데이터원의 2억 402만 세포를 사전학습해, 보류 코호트에서 생물학적 보존 점수 0.4585를 기록하며 기존 기반모델 KRONOS(0.3362)와 측정 마커 강도(0.4230)를 앞섰다.
+<div class="lev">💡 단백체에도 기반모델 경쟁이 시작됐다는 신호여서, 측정값을 그대로 쓰던 단백체 분석자에게 임베딩 기반 표현 학습을 다루고 그 한계를 검증하는 역량이 새로운 차별점이 된다.</div></div>
+
+<div class="one"><span class="tag C">기회</span><a href="https://pubmed.ncbi.nlm.nih.gov/43217710/" style="color:inherit">BioPromptX: automated cell information extraction with large language models.</a><span class="pvenue">Brief Bioinform</span><br>Llama·GPT·Qwen·DeepSeek를 체계적으로 벤치마크하고 강화학습으로 프롬프트를 자동 생성·최적화해, 유전자 기능 주석 8,360건과 효소 동역학 파라미터 26,493건을 추출하고 UniProt·BRENDA에 대조 검증했다.
+<div class="lev">💡 수작업 큐레이션 자체가 자동화 대상이 되면서, 추출된 결과를 검증하고 감사하는 역할이 큐레이션 노동을 대체하는 쪽으로 이동한다.</div></div>
+
+<div class="one"><span class="tag C">기회</span><a href="https://doi.org/10.1101/2025.01.27.635131" style="color:inherit">Combining Directed Evolution with Machine Learning Enables Accurate Genotype-to-Phenotype Predictions</a><span class="pvenue">biorxiv (bioinformatics)</span><br>벼 면역 수용체 Pik-1의 방향성 진화 데이터로 단백질 언어모델 ESM-2를 미세조정해 3,000 Rice Genomes에서 미기재 변이 10개를 지목하고 2개를 시험관에서 검증했으며, 같은 틀을 사람 NUDT15의 티오퓨린 독성 위험 예측으로 확장했다.
+<div class="lev">💡 작물 육종과 임상 변이 해석이 같은 단백질 언어모델 위에서 돌아가므로, 도메인을 옮겨 다닐 수 있는 변이효과 예측 역량의 시장가치가 올라간다.</div></div>
+
+
+
+<div class="foot">bioRxiv · medRxiv · PubMed 최근 7일 — 키워드 3트랙 자동 수집 후 Claude 선별 · PaperBrief</div>
+</div>
+</div>
