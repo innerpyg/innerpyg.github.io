@@ -1,0 +1,130 @@
+---
+title: Weekly Paper Brief
+author: "Written by Claude"
+date: "2026-12-28"
+layout: post
+categories: Research
+tags: [Papers, Weekly]
+series: paper
+---
+
+<style>
+.paper-brief {--bg:#faf9f6;--fg:#1a1a1a;--muted:#6b6b6b;--line:#e3e0d8;--accent:#1f6f54;--card:#ffffff;
+      --a:#1f6f54;--b:#8a6d1f;--c:#6d4fa3;--m:#2c6e9e;--sans:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--serif:Georgia,"Noto Serif KR",serif}
+
+@media (prefers-color-scheme:dark){.paper-brief{--bg:#161614;--fg:#eceae4;--muted:#9a9890;--line:#33322d;--accent:#5fb893;--card:#1f1f1c;--a:#5fb893;--b:#d4b356;--c:#a98fd6;--m:#6aa9d8}
+.paper-brief {margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);line-height:1.65}
+.paper-brief .wrap {max-width:760px;margin:0 auto;padding:2rem 16px 4rem}
+.paper-brief .kicker {font-family:var(--sans);font-size:.8rem;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}
+.paper-brief h1 {font-size:1.7rem;line-height:1.3;margin:.3rem 0 .2rem}
+.paper-brief .meta {font-family:var(--sans);color:var(--muted);font-size:.85rem;margin-bottom:1.6rem}
+.paper-brief h2 {font-family:var(--sans);font-size:1.05rem;margin:2.2rem 0 .8rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.paper-brief .flow {font-size:1.02rem}
+.paper-brief .paper {background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:.9rem 0}
+.paper-brief .ptitle {font-family:var(--sans);font-weight:700;line-height:1.45}
+.paper-brief .ptitle a {color:var(--fg);text-decoration:none;border-bottom:1px dotted var(--muted)}
+.paper-brief .pvenue {font-family:var(--sans);font-size:.78rem;color:var(--muted);margin:.15rem 0 .6rem}
+.paper-brief .tag {display:inline-block;font-family:var(--sans);font-size:.68rem;padding:.1rem .45rem;border-radius:99px;color:#fff;margin-right:.3rem;vertical-align:1px}
+.paper-brief .tag.A {background:var(--a)}
+.paper-brief .tag.B {background:var(--b)}
+.paper-brief .tag.C {background:var(--c)}
+.paper-brief .tag.M {background:var(--m)}
+.paper-brief .paper ol {margin:.2rem 0 .6rem 1.2rem;padding:0;font-size:.95rem}
+.paper-brief .paper ol li {margin:.25rem 0}
+.paper-brief .rel {font-family:var(--sans);font-size:.88rem;background:color-mix(in srgb,var(--accent) 9%,transparent);border-left:3px solid var(--accent);padding:.5rem .7rem;border-radius:0 6px 6px 0}
+.paper-brief .one {margin:.55rem 0;font-size:.95rem}
+.paper-brief .one .pvenue {display:inline;margin-left:.4rem}
+.paper-brief .lev {color:var(--muted);font-family:var(--sans);font-size:.85rem;margin:.15rem 0 0 1.1rem}
+.paper-brief .foot {margin-top:3rem;font-family:var(--sans);font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.8rem}
+</style>
+
+<div class="paper-brief">
+<div class="wrap">
+<div class="kicker">Weekly Paper Brief</div>
+<h1>GWAS 해석, 세포·스플라이싱 해상도로</h1>
+<div class="meta">2026.12.28 (월) · 수집 창 2026-12-21 ~ 2026-12-28 · 후보 50편 (원천 460편)</div>
+
+<h2>이번 주 흐름</h2><p class="flow">이번 주에는 GWAS 신호를 '어느 세포에서, 어떤 분자 기전으로' 작동하는지까지 풀어내는 연구가 중심이었다. TenK10K sc-eQTL 기반 effector gene 카탈로그, 조현병 PRS가 APA로 수렴한다는 결과, GWAS 신호를 공간전사체에 배분하는 LCSR이 같은 방향을 가리킨다. 변이 해석 쪽에서는 단백질 서열 중심 예측기가 놓치는 splicing 기전(MSV)을 혈장 단백체로 검증한 연구와, haplotype 단위 주석(BRAID)·판게놈 파이프라인(Pan4NGS)이 '개별 변이·선형 참조'의 한계를 넘으려 하고 있다. 한편 UAE·동아시아 등 비유럽 코호트의 WGS 자원과 함께, MCP 기반 에이전트(Sequora)와 RLVR 후학습처럼 생물학 LLM의 '검증 가능성'을 다투는 연구도 계속 늘고 있다.</p>
+
+
+<h2>📌 필독 3편</h2>
+
+<div class="paper">
+  <div><span class="tag A">업무</span><span class="tag B">트렌드</span></div>
+  <div class="ptitle"><a href="https://pubmed.ncbi.nlm.nih.gov/43234987/">Single-cell genetics identifies cell-type-specific effector genes across complex traits and diseases.</a></div>
+  <div class="pvenue">Nat Genet</div>
+  <ol><li>Nat Genet 논문으로, TenK10K 1단계의 말초 면역세포 28종 single-cell eQTL(eGene 12,266개)을 69개 질환·31개 바이오마커 GWAS와 연결해 세포유형 해상도의 effector gene 카탈로그를 구축했다.</li><li>Mendelian randomization과 colocalization으로 질환 형질에서 5,270개 유전자·54,245개 연관, 바이오마커에서 9,581개 유전자·348,103개 연관의 방향성 효과를 추정하고, 단일세포·세포유형 수준의 polygenic enrichment를 정량했다.</li><li>이 카탈로그의 gene-trait 연관을 표적으로 한 약물은 규제 승인 확률이 2배 높았고, Crohn병과 COVID-19가 수지상세포 아형별로 서로 다른 enrichment를 보여 'bulk eQTL에서 sc-eQTL로'의 전환이 GWAS 해석의 기본값이 되어가고 있음을 보여준다.</li></ol>
+  <div class="rel">🔗 GWAS hit의 원인 유전자와 세포유형을 정하는 post-GWAS 단계에서 bulk GTEx 대신 바로 조회할 수 있는 MR/coloc 자원이다. 면역·혈액 바이오마커 GWAS를 다룬다면 locus 해석과 약물 표적 우선순위 결정에 바로 쓸 수 있다.</div>
+</div>
+
+<div class="paper">
+  <div><span class="tag A">업무</span><span class="tag M">도구</span></div>
+  <div class="ptitle"><a href="https://doi.org/10.64898/2026.10.09.26365070">Investigating the pathogenicity of missense spliceogenic variants using whole-genome sequencing, RNA-sequencing, and proteomics data from population and clinical research cohorts</a></div>
+  <div class="pvenue">medrxiv (genetic and genomic medicine)</div>
+  <ol><li>단백질 서열은 바꾸지만 실제로는 RNA splicing을 망가뜨려 질병을 일으키는 missense spliceogenic variant(MSV)의 규모와 기능적 결과를 체계적으로 규명했다 — missense 변이의 2.7%가 splicing 변화를 일으킬 것으로 예측됐다(SpliceAI Δ≥0.2).</li><li>UK Biobank 약 5만 명의 WGS와 혈중 단백체 데이터로 약 830만 개 missense 변이를 분석했다. 그 결과 MSV는 해당 유전자 단백질(cognate protein)의 혈중 농도를 predicted LoF 수준에 가깝게 낮췄고, cryptic site 점수가 canonical site보다 높으면서 frameshift가 생기는 경우에 단백질 감소가 가장 컸다.</li><li>MSV의 57%는 AlphaMissense·REVEL 점수로는 benign/neutral(무질서 영역에서는 85.2%)로 나와, 단백질 중심 예측기로만 변이를 해석하면 기능 상실 기전을 놓친다는 점을 보여준다. 임상 코호트와 100,000 Genomes Project 미해결 사례에서도 진단 후보를 찾았다.</li></ol>
+  <div class="rel">🔗 혈장 단백체를 '변이의 기능적 판독값(readout)'으로 쓴 대표적 사례다. 쉽게 말해 변이가 정말 단백질을 줄이는지를 혈중 농도로 확인하는 방식으로, pQTL/rare-variant burden 분석에서 LoF 마스크를 정의할 때 SpliceAI 기반 MSV를 포함할지 검토할 근거가 된다. SomaScan 데이터로 cis 효과를 해석할 때도 같은 논리를 적용할 수 있다.</div>
+</div>
+
+<div class="paper">
+  <div><span class="tag A">업무</span><span class="tag M">도구</span><span class="tag C">기회레이더</span></div>
+  <div class="ptitle"><a href="https://doi.org/10.64898/2026.12.21.775863">Pan4NGS: A pangenome-guided framework for germline and somatic variant analysis from short-read whole-genome sequencing</a></div>
+  <div class="pvenue">biorxiv (genetics)</div>
+  <ol><li>near-T2T 판게놈 그래프를 short-read WGS에 바로 적용할 수 있는 Nextflow 파이프라인 Pan4NGS를 개발했다. 샘플마다 개인화 그래프를 만들어 small variant, SV, CNV, tandem repeat, 체세포 변이를 한 번에 분석한다.</li><li>read 정보로 haplotype을 샘플링해 개인 그래프를 만든 뒤, 그래프 정렬과 딥러닝 small-variant calling을 결합하고 SV는 정렬 없이(alignment-free) genotyping한다. HG002 30x에서 SNV F1 99.21%, indel F1 96.28%로 BWA-MEM+DeepVariant보다 오류가 각각 25%, 13% 적었다.</li><li>SV 검출은 PanGenie+CPC2 패널이 F1 74.8%로 GraphTyper2(53.6%)보다 높았다(단, 워크플로마다 참조·패널·시퀀싱 런이 다름). 판게놈이 연구용 자원에서 FASTQ/BAM/CRAM을 넣으면 돌아가는 실무 파이프라인 단계로 넘어가고 있다는 신호다.</li></ol>
+  <div class="rel">🔗 CNV·SV 모듈이 포함되어 있어 어레이 기반 CNV 콜을 WGS로 교차검증하거나 기존 코호트 CRAM을 재분석할 때 후보 파이프라인이 된다. 동아시아 판게놈(CPC2) 패널 결과도 있어 한국인 코호트 SV genotyping과 연결점이 있다.</div>
+</div>
+
+
+
+
+<h2>👀 주목</h2>
+
+<div class="one"><span class="tag A">업무</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43224049/" style="color:inherit">Polygenic risk for schizophrenia is associated with alternative polyadenylation as a molecular mechanism contributing to synaptic impairment.</a><span class="pvenue">Nat Genet</span><br>iPSC 유래 피질 신경세포 multiomics에서 조현병 polygenic risk가 대부분의 분자 층위에서는 수렴하지 않았지만, 시냅스 유전자(GRIA1 등)의 alternative polyadenylation(APA)으로는 수렴했다. PTBP2가 이를 조절한다(Nat Genet).</div>
+
+<div class="one"><span class="tag A">업무</span><a href="https://doi.org/10.64898/2026.12.21.26371174" style="color:inherit">Age-dependent APOE associations with recorded response to the UK Biobank Sleep Questionnaire</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>UK Biobank 45.9만 명에서 수면 설문 '응답 여부' 자체를 GWAS로 분석했더니 APOE가 가장 강했고 나이가 들수록 효과가 커졌다. 설문 기반 표현형 GWAS에 생존·참여 선택 편향이 섞인다는 경고다.</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.12.22.26371194" style="color:inherit">Population-scale whole-genome sequencing of Emiratis enables a genomics-driven kidney genetic screening programme</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>에미리트인 198,862명 WGS와 EHR을 연결해 CKD 연관 유전자 16개를 찾고 신규 변이 264개를 보고했다. 근친혼으로 동형접합 burden이 HWE 기대치의 17배에 달했으며, 결과는 아부다비 국가 신장 유전 스크리닝 프로그램으로 바로 이어졌다.</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43224464/" style="color:inherit">Genome-wide meQTL mapping reveals genetic control of DNA methylation in colon cancer.</a><span class="pvenue">Genome Med</span><br>동아시아 대장암 250명의 종양·정상 조직 WGS+WGBS+RNA-seq으로 base 해상도 cis-meQTL 4,800만 쌍을 매핑했다. meQTL이 SNP→발현 효과의 51%를 매개했고 기존 CRC GWAS locus의 86.6%를 포괄했다.</div>
+
+<div class="one"><span class="tag M">도구</span><span class="tag C">기회레이더</span><span class="tag B">트렌드</span><a href="https://pubmed.ncbi.nlm.nih.gov/43224071/" style="color:inherit">An agentic AI spatial molecular foundation model of the brain.</a><span class="pvenue">Nat Methods</span><br>마우스 뇌 공간전사체 아틀라스 7종(1,860만 cell/spot)을 통합한 self-supervised foundation model FuseMap과, 아틀라스 탐색·주석을 돕는 agentic AI를 결합했다(Nat Methods).</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag C">기회레이더</span><a href="https://doi.org/10.64898/2026.12.18.26370839" style="color:inherit">Genome-wide association study of blood pressure-independent aortic stiffness identifies loci linked with cell-matrix structure</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>UKB 45,789명의 CMR 영상을 딥러닝으로 분할해 혈압과 무관한 대동맥 경직도 지표를 만들었다. GWAS로 17개 locus(ELN, LTBP4 등 elastin 경로)를 찾아, 영상에서 파생한 표현형으로 새로운 유전 신호를 발굴하는 흐름을 보여준다.</div>
+
+<div class="one"><span class="tag A">업무</span><span class="tag C">기회레이더</span><a href="https://doi.org/10.64898/2026.12.23.26371360" style="color:inherit">BEYOND CYP2C19: A MULTI-OMICS MACHINE LEARNING MODEL FOR CLOPIDOGREL RESPONSE IN AFRICAN AMERICANS</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>아프리카계 미국인의 clopidogrel 반응 예측에서 PRS 단독(ΔR²≈0.015~0.029)보다 PrediXcan으로 imputation한 혈소판 발현과 유전체 PC를 함께 넣은 XGBoost가 ΔR² 0.081로 가장 좋았다.</div>
+
+
+
+
+<h2>🔧 분석 도구·방법론</h2>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.12.12.773600" style="color:inherit">Annotating DNA variants on haplotypes</a><span class="pvenue">biorxiv (bioinformatics)</span><br>같은 haplotype 위의 변이를 묶어서 주석하는 BRAID를 개발했다. 개별 변이 단위 주석기가 놓치는 보상(compensatory) 효과와 진짜 LoF allele을 구분하며, 합성 데이터에서 기존 도구보다 정확했다.
+<div class="lev">⚙️ phased WGS/imputation 결과로 rare-variant burden이나 LoF 마스크를 만들 때 VEP 단독 주석을 보완해, frameshift가 같은 haplotype에서 상쇄되는 경우 같은 거짓 LoF를 걸러낼 수 있다.</div></div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://pubmed.ncbi.nlm.nih.gov/43226754/" style="color:inherit">Neretva: Neural Variational Inference for Allele-level Genotyping of Highly Polymorphic Genes.</a><span class="pvenue">Bioinformatics</span><br>CYP·KIR처럼 상동성이 높고 copy number가 변하는 유전자군을 auto-encoding variational Bayes로 allele 수준에서 genotyping한다. short-read에서 기존 ILP/최대우도 방법과 같거나 더 높은 정확도를 보이면서 확장성은 개선했다.
+<div class="lev">⚙️ 어레이나 일반 imputation으로 다루기 어려운 CYP2D6·KIR 영역의 star-allele와 copy number를 WGS 하위셋에서 따로 콜할 때 쓸 수 있다. 약물유전체 GWAS·PRS 공변량을 정밀하게 만드는 데 유용하다.</div></div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://doi.org/10.64898/2026.12.21.26371183" style="color:inherit">Conservation-constrained spatial routing of genetic signals to trait-relevant cells</a><span class="pvenue">medrxiv (genetic and genomic medicine)</span><br>fine-mapping된 GWAS 신호를 변이→유전자→공간 위치로 '증거 총량을 보존하며' 배분하는 LCSR을 개발했다. 77개 형질 벤치마크에서 핵심 조직 회수율이 35.3~39.4%로 gsMap(19.8%)을 앞섰다.
+<div class="lev">⚙️ fine-mapping(PIP) 결과를 공간전사체에 연결해 locus별로 관련 세포를 추적하는 post-GWAS 단계에 쓸 수 있다. gsMap 대안으로 검토할 만하다.</div></div>
+
+<div class="one"><span class="tag M">도구</span><a href="https://pubmed.ncbi.nlm.nih.gov/43223902/" style="color:inherit">UMIche: a UMI-centric analysis platform for enhancing molecular quantification accuracy in bulk and single-cell sequencing.</a><span class="pvenue">Nat Commun</span><br>UMI 오류 보정·collapsing 방법을 한 플랫폼에서 비교하는 UMIche를 개발했다. 오류가 적을 때는 방법 간 차이가 거의 없지만, 오류가 클수록 set-cover 최적화와 majority voting이 가장 견고했다.
+<div class="lev">⚙️ 직접 연관은 낮다. 다만 단일세포 eQTL이나 UMI 기반 시퀀싱 데이터를 정량할 때 collapsing 방법을 고르는 근거(오류가 높으면 set-cover/majority voting)로 참고할 수 있다.</div></div>
+
+
+
+
+<h2>🛰 기회 레이더</h2>
+
+<div class="one"><span class="tag C">기회</span><a href="https://doi.org/10.64898/2026.12.18.774608" style="color:inherit">Sequora: Decoding biological sequences through agentic reasoning</a><span class="pvenue">biorxiv (bioinformatics)</span><br>LLM이 6개 MCP 서버의 생물정보 도구 75개를 구동해 근거가 연결된 주장과 보정된 신뢰도를 내놓는 서열 주석 에이전트 Sequora를 개발했다. Candida auris 주석 5,424건이 실제 DB에 등재됐다.
+<div class="lev">💡 '도구를 연결하고 근거를 검증하는' 에이전트가 실제 데이터베이스 큐레이션 작업을 대체하기 시작했다는 뜻이다. 생물정보 인력의 가치는 파이프라인을 직접 실행하는 일보다 MCP 도구를 설계하고 결과를 감사(audit)하는 쪽으로 옮겨가고 있다.</div></div>
+
+<div class="one"><span class="tag C">기회</span><a href="https://doi.org/10.64898/2026.12.19.775421" style="color:inherit">Beyond final answer accuracy: how supervised fine-tuning and reinforcement learning shape biological reasoning in LLMs</a><span class="pvenue">biorxiv (bioinformatics)</span><br>920만 개의 검증 가능한 multi-omic QA로 Qwen3-32B를 SFT/RLVR 후학습했다. 정확도 향상은 제한적이었지만, RLVR이 추론 중 근거 없는 비약('silent inferential leaps')을 7배 줄이고 추론 일관성을 29%에서 72%로 높였다.
+<div class="lev">💡 생물학 LLM 평가가 '정답률'에서 '추론 과정의 신뢰성'으로 이동하고 있다. 도메인 데이터로 검증 가능한 보상을 설계할 수 있는 생물정보 인력에 새로운 수요가 생긴다는 신호다.</div></div>
+
+<div class="one"><span class="tag C">기회</span><a href="https://doi.org/10.64898/2026.12.17.774781" style="color:inherit">BulkBridge: a unified framework for decoding bulk transcriptomes into proteomes using contextual gene representations</a><span class="pvenue">biorxiv (bioinformatics)</span><br>bulk RNA foundation model(BulkFormer) 임베딩으로 단백질 농도를 추정하는 BulkBridge를 개발했다. 단백질별 Pearson 상관계수가 0.56~0.59로 비교 방법보다 약 16% 높았다.
+<div class="lev">💡 RNA만 있는 기존 코호트를 '가상 단백체'로 확장하는 흐름으로, 실측 단백체(SomaScan 등) 데이터를 가진 연구자가 학습·검증 데이터를 공급하는 위치에 서게 된다는 의미가 있다.</div></div>
+
+
+
+<div class="foot">bioRxiv · medRxiv · PubMed 최근 7일 — 키워드 3트랙 자동 수집 후 Claude 선별 · PaperBrief</div>
+</div>
+</div>
