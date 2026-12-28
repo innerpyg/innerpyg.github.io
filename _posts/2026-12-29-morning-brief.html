@@ -1,0 +1,268 @@
+---
+title: Morning Market Brief
+author: "Written by Claude"
+date: "2026-12-29"
+output:
+  html_document:
+    toc: yes
+    toc_depth: 2
+    keep_md: yes
+  pdf_document:
+    toc: yes
+    toc_depth: '2'
+layout: post
+categories: Quant_Research
+tags: [Market, Daily]
+series: stock
+---
+
+<style>
+.morning-brief {
+    --bg: #fffdf9;
+    --fg: #1a1a1a;
+    --muted: #6b6055;
+    --border: #e8e0d4;
+    --card: #fff9f0;
+    --accent: #c4482c;
+    --up: #1a7f5a;
+    --down: #c4482c;
+    --serif: 'Noto Serif KR', 'Source Serif Pro', Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Pretendard', sans-serif;
+    --mono: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .morning-brief {
+      --bg: #12110f;
+      --fg: #ede8df;
+      --muted: #a99f92;
+      --border: #2a2722;
+      --card: #1a1815;
+      --accent: #ff7a5c;
+      --up: #4ade80;
+      --down: #ff7a5c;
+    }
+.morning-brief .mb-report { background: var(--bg); color: var(--fg); font-family: var(--serif); max-width: 860px; margin-inline: auto; padding: 2.5rem 1.5rem 2rem; line-height: 1.7; font-feature-settings: "tnum"; }
+.morning-brief .mb-report header { border-bottom: 2px solid var(--fg); padding-bottom: 1.5rem; margin-bottom: 2.5rem; }
+.morning-brief .mb-report .kicker { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.morning-brief .mb-report h1 { font-family: var(--serif); font-size: 2.4rem; line-height: 1.15; margin: 0.75rem 0 0.5rem; font-weight: 700; letter-spacing: -0.01em; }
+.morning-brief .mb-report .dek { font-family: var(--sans); color: var(--muted); font-size: 1.05rem; line-height: 1.5; }
+.morning-brief .mb-report .meta { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-top: 1rem; }
+.morning-brief .mb-report h2 { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); font-weight: 700; border-top: 1px solid var(--border); padding-top: 1.5rem; margin: 2.5rem 0 1rem; }
+.morning-brief .mb-report p.lede { font-size: 1.1rem; line-height: 1.7; }
+.morning-brief .mb-report p.lede::first-letter { font-size: 3.2rem; float: left; font-weight: 700; line-height: 0.9; margin: 0.15rem 0.6rem 0 0; color: var(--accent); font-family: var(--serif); }
+.morning-brief .mb-report .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.morning-brief .mb-report .stat { padding: 1rem 1.25rem; border-right: 1px solid var(--border); font-family: var(--sans); }
+.morning-brief .mb-report .stat:last-child { border-right: none; }
+.morning-brief .mb-report .stat .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+.morning-brief .mb-report .stat .val { font-family: var(--mono); font-size: 1.4rem; font-weight: 600; margin-top: 0.25rem; letter-spacing: -0.01em; }
+.morning-brief .mb-report .stat .chg { font-family: var(--mono); font-size: 0.8rem; margin-top: 0.1rem; }
+.morning-brief .mb-report .up { color: var(--up); }
+.morning-brief .mb-report .down { color: var(--down); }
+.morning-brief .mb-report ol.analysis { padding-left: 1.25rem; font-family: var(--sans); font-size: 0.975rem; line-height: 1.65; }
+.morning-brief .mb-report ol.analysis li { margin-bottom: 0.75rem; padding-left: 0.5rem; }
+.morning-brief .mb-report ol.analysis li::marker { color: var(--accent); font-weight: 700; }
+.morning-brief .mb-report table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.925rem; margin-top: 0.5rem; }
+.morning-brief .mb-report th, .morning-brief .mb-report td { padding: 0.7rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+.morning-brief .mb-report th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+.morning-brief .mb-report td.num { font-family: var(--mono); text-align: right; }
+.morning-brief .mb-report blockquote.takeaway { border-left: 3px solid var(--accent); padding: 0.25rem 0 0.25rem 1.25rem; margin: 1rem 0; font-family: var(--sans); font-style: italic; font-size: 1.02rem; line-height: 1.6; }
+.morning-brief .mb-report footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-family: var(--sans); font-size: 0.75rem; }
+.morning-brief .mb-report .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.morning-brief .mb-report .lesson-card { background: var(--card, #f5f2ec); border-left: 3px solid var(--accent); padding: 1.1rem 1.25rem; border-radius: 0 4px 4px 0; margin: 0.75rem 0 1rem; font-family: var(--sans); }
+.morning-brief .mb-report .lesson-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--fg); }
+.morning-brief .mb-report .lesson-body { font-size: 0.95rem; line-height: 1.7; color: var(--fg); white-space: pre-line; }
+.morning-brief .mb-report details.glossary { margin-top: 2.5rem; font-family: var(--sans); border: 1px solid var(--border); border-radius: 4px; padding: 0.5rem 1rem; }
+.morning-brief .mb-report details.glossary summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 0.3rem 0; }
+.morning-brief .mb-report details.glossary[open] summary { margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+.morning-brief .mb-report details.glossary dl { margin: 0; padding: 0; font-size: 0.85rem; line-height: 1.6; }
+.morning-brief .mb-report details.glossary dt { font-weight: 700; margin-top: 0.5rem; color: var(--fg); }
+.morning-brief .mb-report details.glossary dd { margin: 0.15rem 0 0 0; color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .mb-report { padding: 1.5rem 1rem 1.5rem; }
+.morning-brief .mb-report h1 { font-size: 1.75rem; }
+.morning-brief .mb-report .dek { font-size: 0.95rem; }
+.morning-brief .mb-report p.lede { font-size: 1rem; }
+.morning-brief .mb-report p.lede::first-letter { font-size: 2.6rem; margin: 0.1rem 0.4rem 0 0; }
+.morning-brief .mb-report .stat { padding: 0.75rem 1rem; }
+.morning-brief .mb-report .stat .val { font-size: 1.2rem; }
+.morning-brief .mb-report table { font-size: 0.82rem; }
+.morning-brief .mb-report th, .morning-brief .mb-report td { padding: 0.55rem 0.5rem; }
+.morning-brief .mb-report blockquote.takeaway { font-size: 0.95rem; padding-left: 1rem; }
+</style>
+
+<div class="morning-brief">
+<article class="mb-report">
+
+<header>
+  <div class="kicker">Morning Market Brief</div>
+  <h1>쿠바 공습·칩 규제에 숨 고른 증시</h1>
+<div class="dek">미국의 쿠바 공습과 중국 AI 칩 법안 발효 소식에 뉴욕 3대 지수가 소폭 내렸다. 전날 2% 넘게 빠진 코스피는 오늘 배당락일을 맞는다.</div>  <div class="meta">2026.12.29 (화) · 07:30 KST · yfinance + Naver Finance</div>
+</header>
+
+<p class="lede">뉴욕 증시는 28일 S&P 500 7,418.97(−0.16%), 나스닥 25,090.63(−0.38%), 다우 50,481.92(−0.11%)로 마쳤다. 미국의 쿠바 공습으로 위험을 피하려는 심리가 커졌고, 중국 AI 칩 법안이 법으로 확정된다는 소식이 기술주를 눌렀다. 같은 날 코스피는 삼성전자(−2.72%)와 SK하이닉스(−3.74%)가 밀리며 5,139.09(−2.05%)로 내렸고, 오늘은 12월 결산법인의 배당락일이다.</p>
+
+<h2>💼 내 계좌 오늘</h2>
+<div class="stats">
+  <div class="stat"><div class="lbl">KR 모의계좌</div><div class="val">₩49,113,366</div><div class="chg">0종 보유</div></div>
+  <div class="stat"><div class="lbl">US 모의계좌</div><div class="val">$99,942.05</div><div class="chg">1종 보유</div></div>
+</div>
+<ol class="analysis" style="margin-top: 1rem;">
+<li>KR 현금 100%: 추세붕괴 체제(코스피 이평 역배열, 변동성 p92.6)라 신규 매수가 금지돼 28일 두 세션 모두 매매가 없었다. 체제 전환 조건은 코스피 종가 기준 MA5 ≥ MA20 회복이고, 1순위 관심 종목은 셀트리온(바이오 분기 +10.2%)이다.</li><li>US 메타 12주(+15.6%), 투자 비중 8.85%: 10년물 5%대 고금리와 칩 규제 뉴스 속에서 트레일링선까지 여유가 유지되는지 지켜본다.</li></ol>
+
+<h2>🔄 어제와 달라진 점</h2>
+<ol class="analysis">
+<li>코스피 흐름이 반등에서 급락으로 바뀌었다: 지난 리포트의 코스피는 5,246.43(+0.44%)이었지만, 28일에는 5,139.09(−2.05%)로 5,200선을 내줬다. 삼성전자는 +1.60%에서 −2.72%로, SK하이닉스는 +0.08%에서 −3.74%로 돌아섰다.</li><li>칩 법안이 '서명 예정'에서 '서명 없이 발효'로 확정됐다(Reuters). 지난 리포트에서는 실제 서명 여부가 확인되지 않았다.</li><li>새 지정학 변수가 생겼다: 미국의 쿠바 공습으로 위험자산 선호가 약해졌다. 미국 3대 지수는 전 거래일 모두 올랐지만 이번에는 모두 내렸고, 금도 +0.91%에서 −1.09%로 방향을 바꿨다.</li></ol>
+
+<h2>🇺🇸 US Market Recap</h2>
+<div class="stats">
+  <div class="stat">
+    <div class="lbl">S&P 500</div>
+    <div class="val">7,418.97</div>
+    <div class="chg down">
+-0.16%
+    </div>
+  </div>
+  <div class="stat">
+    <div class="lbl">NASDAQ</div>
+    <div class="val">25,090.63</div>
+    <div class="chg down">
+-0.38%
+    </div>
+  </div>
+  <div class="stat">
+    <div class="lbl">DOW</div>
+    <div class="val">50,481.92</div>
+    <div class="chg down">
+-0.11%
+    </div>
+  </div>
+  <div class="stat">
+    <div class="lbl">VIX</div>
+    <div class="val">15.43</div>
+    <div class="chg up">
++4.12%
+    </div>
+  </div>
+</div>
+
+<h2>Key Drivers</h2>
+<ol class="analysis">
+<li>미국의 쿠바 공습: Reuters·WSJ는 트럼프 대통령이 아바나의 군사시설 공습을 지시했다고 전했다. 이 소식에 위험자산 선호가 약해졌고 달러는 강해졌다. 카리브해 긴장으로 크루즈 회사 주가도 내렸다(Reuters).</li><li>중국 AI 칩 법안 발효 확정: Reuters에 따르면 트럼프 대통령은 대중국 AI 칩 법안에 서명하지 않지만 법으로 발효되게 두겠다고 밝혔다. 규제가 다가온다는 우려에 기술주가 가장 크게 밀렸고, 나스닥 하락폭(−0.38%)이 3대 지수 중 가장 컸다.</li><li>강한 랠리 뒤 쉬어가기: Reuters가 인용한 전략가 라이언 디트릭은 '역대 가장 강했던 7거래일 랠리 뒤에 조금 되돌리는 것은 크게 걱정할 일이 아니다'라고 평가했다. VIX는 15.43(+4.12%)으로 올랐지만 여전히 낮은 수준이다.</li></ol>
+
+<h2>🌍 Global Macro</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Indicator</th><th class="num">Value</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>10Y Treasury</td><td class="num">5.036%</td><td>+0.008%p</td></tr>
+    <tr><td>5Y Treasury</td><td class="num">4.87%</td><td>+0.008%p</td></tr>
+    <tr><td>30Y Treasury</td><td class="num">5.438%</td><td>+0.006%p</td></tr>
+    <tr><td>13W Treasury</td><td class="num">4.31%</td><td>−0.02%p</td></tr>
+    <tr><td>USD/KRW</td><td class="num">1,338.71</td><td>+0.18%</td></tr>
+    <tr><td>WTI Oil</td><td class="num">$80.12</td><td>−1.00%</td></tr>
+    <tr><td>Gold</td><td class="num">$3,607.00</td><td>−1.09%</td></tr>
+  </tbody>
+</table>
+</div>
+<ol class="analysis" style="margin-top: 1rem;">
+<li>금리: 10년물은 5.036%로 5% 위에 머물렀고, 30년물은 5.438%다. 반면 13주물은 4.31%로 내려 10년물과 13주물의 차이는 0.726%p로 벌어졌다.</li><li>연준: 트럼프 대통령은 연준을 미국의 '가장 위험한 적'이라고 부르며 금리 인하를 요구했다(CNBC, The Hill). 연준은 12월 금리를 0.25%p 올리고 내년 두 차례 추가 인상을 시사한 상태라(MBC), 백악관과의 갈등이 커지고 있다.</li><li>원자재: WTI는 80.12달러(−1.00%)로 내렸다. 연합뉴스는 시장의 관심이 쿠바보다 이란에 쏠려 있다고 전했다. 금은 3,607.00달러(−1.09%)로 공습 소식에도 내렸다.</li><li>환율: 원/달러는 1,338.71원(+0.18%)으로 원화가 약해졌다. 쿠바 공습 뒤 달러가 강해진 흐름(WSJ)과 방향이 같다.</li></ol>
+
+<h2>🇰🇷 Korean Market Outlook</h2>
+<div class="stats">
+  <div class="stat">
+    <div class="lbl">KOSPI</div>
+    <div class="val">5,139.09</div>
+    <div class="chg down">
+-2.05%
+    </div>
+  </div>
+  <div class="stat">
+    <div class="lbl">KOSDAQ</div>
+    <div class="val">737.7</div>
+    <div class="chg up">
++0.06%
+    </div>
+  </div>
+</div>
+<p style="font-family: var(--sans); margin-top: 1rem;"><strong>주목 섹터:</strong> 28일 코스피는 5,139.09(−2.05%)로 5,200선을 내줬다. 미·중 반도체 긴장에 삼성전자(−2.72%)와 SK하이닉스(−3.74%)가 지수를 끌어내렸고, 코스닥은 737.7(+0.06%)로 강보합을 지켰다(뉴스핌, Businesskorea). 밤사이 중국 AI 칩 법안 발효가 확정됐고, 31일에는 삼성전자·SK하이닉스 중국 공장의 미국 장비 반입 허가 기한이 끝난다(데일리25). 그래서 반도체가 오늘도 가장 중요한 변수다.</p><p style="font-family: var(--sans);"><strong>수급 동향:</strong> 28일 개인은 2조 원 넘게 순매도했고 기관과 외국인은 순매수했다(Businesskorea). 대주주 양도세 기준일을 앞둔 매도가 나온 것으로 풀이된다. 오늘은 12월 결산법인 배당락일이라, 배당을 노리고 들어온 단기 자금이 빠질 수 있다. 다만 배당기준일을 내년으로 옮긴 회사가 많아 영향은 예전보다 나뉘어 있다. 원/달러 1,338.71원(+0.18%)으로 원화가 약해진 점은 외국인 수급에 부담이다.</p>
+
+<h2>🔍 Watchlist</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Ticker</th><th>Name</th><th class="num">Close</th><th class="num">Change</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>TSLA</td>
+      <td>Tesla</td>
+      <td class="num">$385.83</td>
+      <td class="num down">
+-1.95%      </td>
+      <td>시가 388.91·고가 391.25·저가 379.78, 거래량 2,175만 주. 기술주 약세 속에 이틀째 내렸다. 월가의 의견이 엇갈린다는 분석(24/7 Wall St.)과 2027년 주가 전망 기사(Yahoo Finance UK)가 나왔다.</td>
+    </tr>
+    <tr>
+      <td>NVDA</td>
+      <td>NVIDIA</td>
+      <td class="num">$141.85</td>
+      <td class="num up">
++0.01%      </td>
+      <td>시가 138.65·고가 142.29·저가 137.71, 거래량 1억3,979만 주. 장중 137.71까지 밀렸다가 회복해 보합으로 마쳤다. 중국 AI 칩 법안이 서명 없이 발효될 예정이다(Reuters).</td>
+    </tr>
+    <tr>
+      <td>005930</td>
+      <td>삼성전자</td>
+      <td class="num">₩178,700</td>
+      <td class="num down">
+-2.72%      </td>
+      <td>시가 180,800·고가 182,600·저가 178,700. 저가에 마감했다. 31일 끝나는 미국 장비 반입 허가가 남은 숙제이고(데일리25), 다음 달 7일 호남 반도체 팹 입주협약이 예정돼 있다(아이뉴스24).</td>
+    </tr>
+    <tr>
+      <td>000660</td>
+      <td>SK하이닉스</td>
+      <td class="num">₩1,134,000</td>
+      <td class="num down">
+-3.74%      </td>
+      <td>시가 1,148,000·고가 1,165,000·저가 1,125,000. 워치리스트에서 가장 많이 내렸다. 외국인은 순매수했지만 주가를 받치지 못했다(Businesskorea). 삼성전자와의 HBM4E 주도권 경쟁이 심해지고 있다(디지털데일리).</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>⚡ Today's Takeaways</h2>
+<blockquote class="takeaway">반도체 규제가 '예정'에서 '확정'으로 바뀌었다. 법안 발효와 31일 장비 반입 허가 만료가 겹쳐, 삼성전자와 SK하이닉스는 오늘도 정책 뉴스에 민감하게 움직일 수 있다.</blockquote>
+<blockquote class="takeaway">오늘은 배당락일이다. 배당락 때문에 생긴 하락은 회사 가치가 바뀐 것이 아니라 배당만큼 값이 조정된 것이라, 실적 뉴스와 따로 봐야 한다.</blockquote>
+<blockquote class="takeaway">뉴욕의 하락폭은 크지 않았다. VIX는 15.43으로 낮은 수준이라, 지정학 뉴스가 커지지 않는 한 큰 흔들림으로 번질 가능성은 낮아 보인다. 다만 10년물 5.036%의 높은 금리 부담은 그대로다.</blockquote>
+
+<h2>📚 오늘의 공부</h2>
+<div class="lesson-card">
+  <div class="lesson-title">차익실현 — 많이 오른 뒤에는 왜 '쉬어 가는' 날이 올까?</div>
+  <div class="lesson-body">차익실현이란 산 값보다 오른 주식을 팔아 이익을 확정하는 거예요. 화면에 보이는 이익은 팔기 전까지는 '종이 위의 돈'이라서, 많이 오르면 '이제 챙겨 두자'는 사람이 늘어나요.
+
+어제 뉴욕 증시가 좋은 예예요. S&P 500은 7,418.97로 0.16% 내렸는데, 한 전략가는 '역대 가장 강했던 7거래일 랠리(연속 상승) 뒤에 조금 되돌리는 것은 걱정할 일이 아니다'라고 했어요. 쿠바 공습이라는 나쁜 소식이 팔 핑계가 되기도 했지요.
+
+한국에서는 28일 개인 투자자가 2조 원 넘게 팔면서 코스피가 5,139.09로 2.05% 내렸어요. 연말 세금 일정과 반도체 규제 걱정이 겹쳐, 그동안 오른 종목에서 이익을 챙기려는 매도가 몰린 거예요.
+
+왜 내게 중요할까요? 주가가 하루 내렸다고 회사에 큰 문제가 생긴 것은 아닐 수 있어요. 많이 오른 뒤의 하락이 '이익 챙기기'인지 '나쁜 소식 때문'인지 구분하면 덜 흔들리고 차분하게 판단할 수 있어요.</div>
+</div>
+
+<details class="glossary">
+<summary>📖 용어 빠르게 찾기 (초보자용 치트시트)</summary>
+<dl>
+  <dt>VIX (공포지수)</dt><dd>S&P 500의 향후 30일 변동성 예측. 20↓ 안정, 20~25 보통, 25↑ 긴장, 35↑ 위기.</dd>
+  <dt>10Y Treasury</dt><dd>미국 10년물 국채 수익률. 장기 금리 + 인플레 기대의 기준점. 오르면 기술주 부담, 은행주 수혜.</dd>
+  <dt>USD/KRW</dt><dd>원/달러 환율. 올라가면 원화 약세 = 수출주(삼전, 현대차) 유리 / 수입품/여행 부담.</dd>
+  <dt>S&P 500</dt><dd>미국 대형주 500개 평균. 미 증시 '대표선수' 지수.</dd>
+  <dt>NASDAQ</dt><dd>기술주 중심 미국 지수. AI·빅테크 비중 큼.</dd>
+  <dt>KOSPI / KOSDAQ</dt><dd>KOSPI = 한국 대형주, KOSDAQ = 한국 중소형/기술주.</dd>
+  <dt>bp (basis point)</dt><dd>0.01%. 금리 이야기할 때 쓰는 단위 (예: +3bp = +0.03%).</dd>
+  <dt>RISK ON / OFF</dt><dd>시장 심리. RISK ON = 위험자산(주식) 선호, RISK OFF = 안전자산(금·국채) 회피 이동.</dd>
+  <dt>외국인·기관 수급</dt><dd>누가 사고 누가 파는지. 외국인 순매수 = 한국 주식 긍정적 신호.</dd>
+  <dt>HBM</dt><dd>고대역폭 메모리. AI 칩에 들어가는 고급 메모리 — SK하이닉스·삼성전자 주력 상품.</dd>
+</dl>
+</details>
+
+<footer>⏰ Generated at 07:30 KST · Source: yfinance + Naver Finance · 투자 참고용이며 투자 판단의 책임은 본인에게 있습니다.</footer>
+
+</article>
+</div>
